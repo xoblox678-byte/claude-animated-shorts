@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# rendered videos and generated audio (big, re-makeable)
+production/out/*
+!production/out/README.md
+production/out/*.mp4
+production/voice/**/*.wav
+production/voice/**/*.mp3
+
+# free 3D models, downloaded by the cloud job instead
+public/bridge/kenney/
+
+# secrets, never to be committed
+.env
+.env.*
+*.key
+*.pem
+rclone.conf
+
+# system junk
+.DS_Store
