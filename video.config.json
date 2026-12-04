@@ -1,0 +1,52 @@
+{
+  "project": "claude-animated-shorts-custom",
+  "budget": {
+    "currency": "PHP",
+    "monthlyLimit": 0,
+    "paidServicesAllowed": false
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "testSeconds": 10,
+    "minSeconds": 30,
+    "maxSeconds": 40
+  },
+  "paths": {
+    "scripts": "production/scripts",
+    "voice": "production/voice",
+    "shotplans": "production/shotplans",
+    "out": "production/out",
+    "captions": "src/captions"
+  },
+  "captions": {
+    "maxWordsPerPage": 2,
+    "verticalPositionPercent": 68,
+    "fontFamily": "Montserrat",
+    "fontWeight": 900,
+    "fontSizePx": 84,
+    "textColor": "#FFFFFF",
+    "strokeColor": "#000000",
+    "strokeWidthPx": 10
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voiceName": "af_heart",
+    "speed": 1.0,
+    "wordTimingTool": "faster-whisper",
+    "wordTimingModel": "small"
+  },
+  "audio": {
+    "targetLufs": -17
+  },
+  "animation": {
+    "reactionLeadFramesMin": 0,
+    "reactionLeadFramesMax": 3
+  },
+  "render": {
+    "codec": "h264",
+    "gl": "swangle",
+    "concurrency": 2
+  }
+}
