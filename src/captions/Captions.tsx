@@ -67,7 +67,7 @@ function loadLocalFont(): Promise<void> {
     fontLoad = face
       .load()
       .then((loaded) => {
-        document.fonts.add(loaded);
+       (document.fonts as unknown as { add(face: FontFace): void }).add(loaded);
       })
       .catch((err) => {
         fontLoad = undefined;
