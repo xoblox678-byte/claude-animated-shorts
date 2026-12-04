@@ -21,7 +21,6 @@ import {
   CaptionStyle,
   CaptionWord,
   DEFAULT_CAPTION_STYLE,
-  NormalizeResult,
   PagesResult,
   SettingsResult,
   TimedWord,
