@@ -1,0 +1,4 @@
+# Separate from faster-whisper so voice generation and alignment can be installed independently.
+# Kokoro weights are downloaded and cached on first run; no API key is required.
+kokoro==0.9.4
+soundfile==0.13.1
