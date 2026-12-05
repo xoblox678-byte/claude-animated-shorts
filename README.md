@@ -1,33 +1,56 @@
 # Claude Animated Shorts
 
-The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
+A free, automated vertical animated-commentary production project built with Remotion and three.js. The current customized target is **30–40 seconds**, 1080x1920 at 30 fps, using original stories, expressive 2D cartoon characters, and cinematic 3D environments.
 
-It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
+The bridge short is the existing visual/technical template; its 67-second runtime is not the target for new videos.
 
-Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
+## Team workflow
+
+- **ChatGPT writes:** researches the chosen topic, checks facts, writes the narration, and supplies the scene-by-scene creative brief.
+- **Claude 1 makes videos:** animation, editing, captions, sound integration, rendering, and QA.
+- **Claude 2 makes videos:** the same complete production responsibilities as Claude 1. Both Claudes use the same approved script and creative brief.
+
+Read `production/CREATIVE_BRIEF.md` before starting any new video. It is the shared source of truth for roles, style, narration, captions, handoff files, and production checks.
+
+## Creative target
+
+Original animated commentary inspired by the pacing and visual energy the user likes in RicksClips: fast hooks, expressive reactions, funny/dramatic escalation, simple outlined 2D characters acting inside colourful detailed 3D worlds, cinematic camera movement, bold synchronized captions, and a deep energetic male narration voice.
+
+The reference is for broad creative direction only. Do not copy its scripts, exact scenes, characters, branding, or distinctive assets.
 
 ## What's inside
+
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
-| `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
-| `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
-| `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| `production/CREATIVE_BRIEF.md` | Shared creative direction, team roles, and handoff contract |
+| `video.config.json` | Current runtime, resolution, caption, voice, and render settings |
+| `SKILL.md` | Original cartoon 3D short workflow and technical look guide |
+| `src/videos/bridge/` | Existing bridge short: world, characters, ink, lens blur, grade, story/camera |
+| `templates/bridge/` | Reusable source template for new 3D cartoon environments |
+| `templates/audio/` | Synthesized sound effects and music tools |
+| `production/scripts/` | Narration scripts and voice audition text |
+| `production/shotplans/` | Timed visual edit plans |
+| `src/captions/` | Word-synchronized caption components |
+| `references/STYLE_BIBLE.md` | Measured storytelling and visual reference notes |
+| `.github/workflows/` | Automated voice, alignment, caption, and render checks |
 
-## Install
-1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
-2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
-3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
+## Voice and captions
 
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+- Kokoro voice: `am_adam`
+- Speed: `1.15`
+- Word timings: Faster-Whisper
+- Captions: bold white text with dark outline, synchronized to word timings
 
-## Notes
-- Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
-- Story, characters and voice should always be your own. Use the references for the look, not the content.
+Kokoro's emotion range is limited; scripts and punctuation should create expressive delivery without promising unsupported emotion controls.
+
+## Production principles
+
+1. ChatGPT supplies a fact-checked, production-ready script and scene brief.
+2. Both Claude video makers use that same approved package.
+3. Render a short preview and inspect the actual frames and audio before full production.
+4. Run type checks, render validation, caption/audio synchronization, and frame QA.
+5. Report only what was actually rendered and checked.
 
 ## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+
+The code and docs are MIT (see `LICENSE`). Reference materials are for style study only.
