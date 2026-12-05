@@ -1,0 +1,45 @@
+name: Phase 1 check
+# Manual only (Actions tab > Run workflow). Free standard runner, public repo, no secrets.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: List compositions
+        run: npm run compositions
+      - name: Render stills (frame 0 and 1000, half scale)
+        run: |
+          mkdir -p out
+          npx remotion still src/index.ts BridgeShort out/still-0.png --frame=0 --scale=0.5
+          npx remotion still src/index.ts BridgeShort out/still-1000.png --frame=1000 --scale=0.5
+      - name: Check stills are 540x960 and not blank
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          bad = False
+          for f in ("out/still-0.png", "out/still-1000.png"):
+              im = Image.open(f).convert("RGB")
+              colors = len(set(im.getdata()))
+              print(f, im.size, colors, "distinct colours")
+              if im.size != (540, 960) or colors < 50:
+                  bad = True
+          raise SystemExit(1 if bad else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stills
+          path: out/*.png
+          retention-days: 1
