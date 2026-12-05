@@ -4,10 +4,10 @@ This file is the shared source of truth for every new short. Read it before writ
 
 ## Team responsibilities
 
-- **ChatGPT — writer:** researches the chosen topic, checks factual claims, writes the original narration, builds the scene-by-scene creative brief, and supplies dialogue, visual beats, and timing targets. ChatGPT does not own video rendering.
-- **Claude 1 — video maker:** turns the approved script and shot brief into the finished animated short. Owns scene implementation, animation, editing, captions, sound integration, rendering, and technical QA.
-- **Claude 2 — video maker:** also turns the approved script and shot brief into a finished animated short. It has the same production requirements as Claude 1; it is not limited to reviewing Claude 1.
-- Both Claudes work from this same brief and the same approved script. They may make independent production passes, but must not silently change the story, factual claims, narration, or target style.
+- **ChatGPT — writer and technical coordinator:** researches the topic, checks facts, writes the approved narration and scene-by-scene creative brief, and handles repository coding, debugging, and technical preparation where possible.
+- **Claude 2 — active video-production lead:** owns scene implementation, animation, editing, captions, sound integration, rendering, and production QA for the current video.
+- **Claude 1 — inactive for now:** its previous work remains in the repository as project history, but do not wait for it or assign new tasks while its usage limit is unavailable.
+- Claude 2 must use the approved script and this same creative brief. Do not silently change the story, factual claims, narration, or target style. Ask ChatGPT only when a real creative or technical blocker requires a decision.
 
 ## Creative target
 
@@ -37,7 +37,7 @@ For each video, produce a production-ready package:
 
 Do not invent facts, quotations, dialogue presented as historical fact, or visual events. If dialogue is reconstructed for comedy, make it clear it is dramatized and do not attribute it as a real quote.
 
-## Production requirements (Claude 1 and Claude 2)
+## Production requirements (Claude 2)
 
 - Read the approved script and all visual beats before starting.
 - Preserve the narration text exactly unless ChatGPT approves a revision.
@@ -47,6 +47,7 @@ Do not invent facts, quotations, dialogue presented as historical fact, or visua
 - Render a short preview first. Inspect actual frames and listen to the audio; a successful workflow status alone is not visual or audio approval.
 - Run type-checks, render validation, caption/audio sync checks, and frame QA. Report failures honestly.
 - Deliver the MP4 plus the script, shot plan, voice metadata, word timings, and QA report. State what was actually rendered and checked.
+- Conserve usage: do not spend turns on repeated summaries, cosmetic reviews, or asking the user to paste repository files. ChatGPT can handle repository text/code changes directly. Use Claude 2's time for actual video-production work.
 
 ## Handoff format
 
@@ -57,4 +58,4 @@ Each approved video package should live under `production/`:
 - `production/voice/<video-id>/` — generated audio, metadata, and word timings (do not commit private user recordings).
 - `production/out/<video-id>/` — preview/final render and QA outputs.
 
-Claude 1 and Claude 2 must both follow this contract. The user decides which finished render to keep.
+The user decides which finished render to keep.
