@@ -56,8 +56,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--script", type=Path, help="Markdown file with SCRIPT markers")
     parser.add_argument("--out", type=Path, help="Output WAV path")
-    parser.add_argument("--voice", default="af_heart", help="Kokoro voice (default: af_heart)")
-    parser.add_argument("--speed", type=float, default=1.0, help="Speech speed (default: 1.0)")
+    parser.add_argument("--voice", help="Override voice.config.json voiceName")
+    parser.add_argument("--speed", type=float, help="Override video.config.json voice speed")
     parser.add_argument("--force", action="store_true", help="Replace existing output files")
     parser.add_argument("--self-test", action="store_true", help="Run tests without loading Kokoro")
     args = parser.parse_args()
@@ -67,18 +67,27 @@ def main() -> int:
         return 0
     if args.script is None or args.out is None:
         parser.error("--script and --out are required unless --self-test is used")
-    if not 0.5 <= args.speed <= 2.0:
+    config_path = Path(__file__).resolve().parents[1] / "video.config.json"
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        voice_config = config["voice"]
+        voice = args.voice or voice_config["voiceName"]
+        speed = args.speed if args.speed is not None else float(voice_config["speed"])
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(f"cannot read voice settings from {config_path}: {exc}")
+    if not 0.5 <= speed <= 2.0:
         parser.error("--speed must be between 0.5 and 2.0")
-    if not re.fullmatch(r"[a-z]{2}_[a-z0-9_]+", args.voice):
+    if not re.fullmatch(r"[a-z]{2}_[a-z0-9_]+", voice):
         parser.error("--voice must be a Kokoro voice name such as af_heart")
     if not args.script.is_file():
         parser.error(f"script file not found: {args.script}")
-    if args.out.exists() and not args.force:
-        parser.error(f"output already exists: {args.out} (use --force to replace it)")
+    sidecar = args.out.with_suffix(".json")
+    if (args.out.exists() or sidecar.exists()) and not args.force:
+        parser.error(f"output or metadata already exists for {args.out} (use --force to replace it)")
 
     try:
         text = read_script(args.script)
-        print(f"Loading Kokoro voice {args.voice} on CPU...", flush=True)
+        print(f"Loading Kokoro voice {voice} on CPU...", flush=True)
         from kokoro import KPipeline
         import numpy as np
         import soundfile as sf
@@ -106,17 +115,14 @@ def main() -> int:
             raise RuntimeError("generated audio is silent")
 
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        sidecar = args.out.with_suffix(".json")
-        if sidecar.exists() and not args.force:
-            raise FileExistsError(f"{sidecar} already exists (use --force to replace it)")
         sf.write(args.out, samples, SAMPLE_RATE, subtype="PCM_16")
         duration = len(samples) / SAMPLE_RATE
         metadata = {
             "version": 1,
             "engine": "kokoro",
-            "voice": args.voice,
+            "voice": voice,
             "language": "en-US",
-            "speed": args.speed,
+            "speed": speed,
             "sampleRate": SAMPLE_RATE,
             "channels": 1,
             "durationSeconds": round(duration, 3),
