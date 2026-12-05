@@ -13,7 +13,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: tools/requirements-kokoro.txt
-      - name: Install espeak-ng
+      - name: Install audio tools
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng
@@ -21,32 +21,46 @@ jobs:
         run: python -m pip install -r tools/requirements-kokoro.txt
       - name: Test voice generator
         run: python tools/generate_voice.py --self-test
-      - name: Generate deep energetic Onyx sample
+      - name: Generate all male voice candidates
         run: |
-          python tools/generate_voice.py --script production/scripts/audition_excited_story.md --out production/voice/audition/am_onyx_deep/voice.wav --voice am_onyx --speed 1.08
-      - name: Generate deep energetic Adam sample
-        run: |
-          python tools/generate_voice.py --script production/scripts/audition_excited_story.md --out production/voice/audition/am_adam_deep/voice.wav --voice am_adam --speed 1.08
-      - name: Validate new audition files
+          set -e
+          SCRIPT=production/scripts/audition_excited_story.md
+          for VOICE in am_onyx am_adam am_echo am_eric am_liam am_michael am_fenrir am_puck; do
+            python tools/generate_voice.py --script "$SCRIPT" --out "production/voice/audition/all_male/$VOICE.wav" --voice "$VOICE" --speed 1.08
+          done
+      - name: Combine samples into one rating file
         run: |
           python - <<'PY'
-          import json
-          import soundfile as sf
           from pathlib import Path
-          for folder, voice in (("am_onyx_deep", "am_onyx"), ("am_adam_deep", "am_adam")):
-              wav = Path("production/voice/audition") / folder / "voice.wav"
+          import json
+          import numpy as np
+          import soundfile as sf
+
+          root = Path("production/voice/audition/all_male")
+          voices = ["am_onyx", "am_adam", "am_echo", "am_eric", "am_liam", "am_michael", "am_fenrir", "am_puck"]
+          chunks = []
+          guide = ["VOICE ORDER — listen to the single file and rate each section from 1–8."]
+          silence = np.zeros(int(24000 * 1.25), dtype=np.float32)
+
+          for index, voice in enumerate(voices, 1):
+              wav = root / f"{voice}.wav"
               meta = json.loads(wav.with_suffix(".json").read_text())
-              info = sf.info(wav)
-              assert info.samplerate == 24000, (voice, info)
-              assert info.channels == 1, (voice, info)
-              assert info.frames > 24000, (voice, info)
-              assert meta["engine"] == "kokoro", (voice, meta)
-              assert meta["voice"] == voice, (voice, meta)
-              assert meta["speed"] == 1.08, (voice, meta)
-              print(f"{folder}: {info.duration:.2f}s, {info.samplerate} Hz, {info.channels} channel")
+              audio, rate = sf.read(wav, dtype="float32")
+              assert rate == 24000 and audio.ndim == 1 and len(audio) > 24000
+              assert meta["engine"] == "kokoro" and meta["voice"] == voice
+              assert meta["speed"] == 1.08
+              chunks.extend([audio, silence])
+              guide.append(f"{index}. {voice}")
+
+          out = root / "ALL_VOICES_ONE_FILE.wav"
+          sf.write(out, np.concatenate(chunks), 24000, subtype="PCM_16")
+          (root / "RATING_ORDER.txt").write_text("\n".join(guide) + "\n", encoding="utf-8")
+          print(f"Created {out}")
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: kokoro-deep-male-auditions
-          path: production/voice/audition/
+          name: all-male-voices-one-file
+          path: |
+            production/voice/audition/all_male/ALL_VOICES_ONE_FILE.wav
+            production/voice/audition/all_male/RATING_ORDER.txt
           retention-days: 1
