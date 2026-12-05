@@ -95,7 +95,7 @@ def main() -> int:
         pipeline = KPipeline(lang_code="a")
         chunks = []
         for _graphemes, _phonemes, audio in pipeline(
-            text, voice=args.voice, speed=args.speed, split_pattern=r"\n+"
+            text, voice=voice, speed=speed, split_pattern=r"\n+"
         ):
             if audio is None:
                 continue
