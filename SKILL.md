@@ -5,6 +5,11 @@ description: Make a ~55-70 s vertical cartoon story short in the "2D characters 
 
 # Cartoon 3D story short (three.js + Remotion)
 
+## Customized project overrides — read first
+
+For this repository, `production/CREATIVE_BRIEF.md` is the current source of truth and overrides conflicting defaults below. The customized target for new videos is 30–40 seconds, not the original 55–70-second bridge-demo runtime. The user explicitly wants synchronized captions, so captions are ON for new videos. Use Kokoro `am_adam` at speed `1.15`; the narration should be deep, energetic, and expressive, with shocked reactions on appropriate beats rather than one unvarying tone. ChatGPT is the writer and supplies fact-checked scripts plus scene briefs. Claude 1 and Claude 2 are both full video makers: each may animate, edit, caption, mix, render, and QA a video from the same approved writing package. Do not treat either Claude as only a reviewer. Preserve the user's chosen RicksClips-inspired broad creative direction while making original scripts, characters, scenes, and assets.
+
+
 Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
 - Code: `src/videos/bridge/` of your Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
 - Script, voice and sound: `~/bridge-short/`.
