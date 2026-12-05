@@ -1,6 +1,10 @@
 name: Adam emotional voice audition
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/kokoro-voice-audition.yml"
+      - "production/scripts/adam_shocked_audition.md"
 
 jobs:
   audition:
@@ -45,7 +49,7 @@ jobs:
               "1. Adam at speed 1.00 — slower, more deliberate pacing.",
               "2. Adam at speed 1.08 — balanced pacing.",
               "3. Adam at speed 1.15 — faster, more energetic pacing.",
-              "Note: Kokoro does not expose a dedicated emotion control here; wording and punctuation guide its delivery, while speed changes pacing."
+              "Note: Kokoro has no dedicated emotion control in this generator; wording and punctuation guide delivery, while speed changes pacing."
           ]
           silence = np.zeros(int(24000 * 1.5), dtype=np.float32)
 
