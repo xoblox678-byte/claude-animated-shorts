@@ -1,0 +1,55 @@
+name: Kokoro voice audition
+on:
+  workflow_dispatch:
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements-kokoro.txt
+      - name: Install espeak-ng
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+      - name: Install Kokoro
+        run: python -m pip install -r tools/requirements-kokoro.txt
+      - name: Test voice generator
+        run: python tools/generate_voice.py --self-test
+      - name: Generate Michael sample
+        run: |
+          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_michael/voice.wav --voice am_michael
+      - name: Generate Fenrir sample
+        run: |
+          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_fenrir/voice.wav --voice am_fenrir
+      - name: Generate Puck sample
+        run: |
+          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_puck/voice.wav --voice am_puck
+      - name: Validate all audition files
+        run: |
+          python - <<'PY'
+          import json
+          import soundfile as sf
+          from pathlib import Path
+          expected = ("am_michael", "am_fenrir", "am_puck")
+          for voice in expected:
+              wav = Path("production/voice/audition") / voice / "voice.wav"
+              meta = json.loads(wav.with_suffix(".json").read_text())
+              info = sf.info(wav)
+              assert info.samplerate == 24000, (voice, info)
+              assert info.channels == 1, (voice, info)
+              assert info.frames > 24000, (voice, info)
+              assert meta["engine"] == "kokoro", (voice, meta)
+              assert meta["voice"] == voice, (voice, meta)
+              print(f"{voice}: {info.duration:.2f}s, {info.samplerate} Hz, {info.channels} channel")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-male-voice-auditions
+          path: production/voice/audition/
+          retention-days: 1
