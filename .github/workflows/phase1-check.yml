@@ -1,7 +1,10 @@
 name: Phase 1 check
-# Manual only (Actions tab > Run workflow). Free standard runner, public repo, no secrets.
+# Runs on PRs targeting main and can also be started manually once on the default branch.
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 jobs:
   check:
