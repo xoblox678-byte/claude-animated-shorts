@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "language": "en",
+  "_note": "SAMPLE ONLY: hand-written timings in SECONDS for testing the captions and the validator. Not measured from any recording. A real words.json replaces it.",
+  "words": [
+    { "text": "This", "start": 0.35, "end": 0.55 },
+    { "text": "bridge", "start": 0.55, "end": 0.88 },
+    { "text": "looks", "start": 0.88, "end": 1.15 },
+    { "text": "totally", "start": 1.15, "end": 1.62 },
+    { "text": "solid.", "start": 1.62, "end": 2.12 },
+    { "text": "Then", "start": 2.52, "end": 2.72 },
+    { "text": "seventy", "start": 2.72, "end": 3.22 },
+    { "text": "soldiers", "start": 3.22, "end": 3.75 },
+    { "text": "march", "start": 3.75, "end": 4.10 },
+    { "text": "across", "start": 4.10, "end": 4.50 },
+    { "text": "it", "start": 4.50, "end": 4.62 },
+    { "text": "in", "start": 4.62, "end": 4.74 },
+    { "text": "perfect", "start": 4.74, "end": 5.16 },
+    { "text": "rhythm.", "start": 5.16, "end": 5.70 },
+    { "text": "What", "start": 6.05, "end": 6.25 },
+    { "text": "could", "start": 6.25, "end": 6.45 },
+    { "text": "possibly", "start": 6.45, "end": 6.90 },
+    { "text": "go", "start": 6.90, "end": 7.05 },
+    { "text": "wrong?", "start": 7.05, "end": 7.55 },
+    { "text": "Everything.", "start": 8.40, "end": 9.20 }
+  ]
+}
