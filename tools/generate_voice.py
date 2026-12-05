@@ -30,8 +30,8 @@ def read_script(path: Path) -> str:
     # Bracketed directions are production notes, never spoken narration.
     text = re.sub(r"\[[^\]]*\]", " ", text)
     # Treat dashes and ellipses as word boundaries for TTS/token alignment.
-    text = re.sub(r"[\\u2010-\\u2015\\u2212-]", " ", text)
-    text = re.sub(r"(?:\\.{2,}|\\u2026)", " ", text)
+    text = re.sub(r"[\u2010-\u2015\u2212-]", " ", text)
+    text = re.sub(r"(?:\.{2,}|\u2026)", " ", text)
     text = " ".join(text.split())
     if not text:
         raise ValueError(f"{path}: script block is empty")
