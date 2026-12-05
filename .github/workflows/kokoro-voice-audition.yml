@@ -1,4 +1,4 @@
-name: Kokoro voice audition
+name: Adam emotional voice audition
 on:
   workflow_dispatch:
 
@@ -21,12 +21,13 @@ jobs:
         run: python -m pip install -r tools/requirements-kokoro.txt
       - name: Test voice generator
         run: python tools/generate_voice.py --self-test
-      - name: Generate all male voice candidates
+      - name: Generate Adam pacing variations
         run: |
           set -e
-          SCRIPT=production/scripts/audition_excited_story.md
-          for VOICE in am_onyx am_adam am_echo am_eric am_liam am_michael am_fenrir am_puck; do
-            python tools/generate_voice.py --script "$SCRIPT" --out "production/voice/audition/all_male/$VOICE.wav" --voice "$VOICE" --speed 1.08
+          SCRIPT=production/scripts/adam_shocked_audition.md
+          for SPEED in 1.00 1.08 1.15; do
+            LABEL=$(echo "$SPEED" | tr -d '.')
+            python tools/generate_voice.py --script "$SCRIPT" --out "production/voice/audition/adam_emotional/ADAM_SPEED_$LABEL.wav" --voice am_adam --speed "$SPEED"
           done
       - name: Combine samples into one rating file
         run: |
@@ -36,31 +37,36 @@ jobs:
           import numpy as np
           import soundfile as sf
 
-          root = Path("production/voice/audition/all_male")
-          voices = ["am_onyx", "am_adam", "am_echo", "am_eric", "am_liam", "am_michael", "am_fenrir", "am_puck"]
+          root = Path("production/voice/audition/adam_emotional")
+          variants = [("100", 1.00), ("108", 1.08), ("115", 1.15)]
           chunks = []
-          guide = ["VOICE ORDER — listen to the single file and rate each section from 1–8."]
-          silence = np.zeros(int(24000 * 1.25), dtype=np.float32)
+          guide = [
+              "ADAM EMOTIONAL AUDITION — listen to each section.",
+              "1. Adam at speed 1.00 — slower, more deliberate pacing.",
+              "2. Adam at speed 1.08 — balanced pacing.",
+              "3. Adam at speed 1.15 — faster, more energetic pacing.",
+              "Note: Kokoro does not expose a dedicated emotion control here; wording and punctuation guide its delivery, while speed changes pacing."
+          ]
+          silence = np.zeros(int(24000 * 1.5), dtype=np.float32)
 
-          for index, voice in enumerate(voices, 1):
-              wav = root / f"{voice}.wav"
+          for label, speed in variants:
+              wav = root / f"ADAM_SPEED_{label}.wav"
               meta = json.loads(wav.with_suffix(".json").read_text())
               audio, rate = sf.read(wav, dtype="float32")
               assert rate == 24000 and audio.ndim == 1 and len(audio) > 24000
-              assert meta["engine"] == "kokoro" and meta["voice"] == voice
-              assert meta["speed"] == 1.08
+              assert meta["engine"] == "kokoro" and meta["voice"] == "am_adam"
+              assert meta["speed"] == speed
               chunks.extend([audio, silence])
-              guide.append(f"{index}. {voice}")
 
-          out = root / "ALL_VOICES_ONE_FILE.wav"
+          out = root / "ADAM_EMOTIONAL_ONE_FILE.wav"
           sf.write(out, np.concatenate(chunks), 24000, subtype="PCM_16")
           (root / "RATING_ORDER.txt").write_text("\n".join(guide) + "\n", encoding="utf-8")
           print(f"Created {out}")
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: all-male-voices-one-file
+          name: adam-emotional-audition
           path: |
-            production/voice/audition/all_male/ALL_VOICES_ONE_FILE.wav
-            production/voice/audition/all_male/RATING_ORDER.txt
-          retention-days: 1
+            production/voice/audition/adam_emotional/ADAM_EMOTIONAL_ONE_FILE.wav
+            production/voice/audition/adam_emotional/RATING_ORDER.txt
+          retention-days: 3
