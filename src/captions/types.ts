@@ -27,7 +27,7 @@ export type CaptionStyle = {
 export const DEFAULT_CAPTION_STYLE: CaptionStyle = {
   maxWordsPerPage: 2,
   verticalPositionPercent: 68,
-  fontFamily: "Montserrat",
+  fontFamily: "Arial Black",
   fontWeight: 900,
   fontSizePx: 84,
   textColor: "#FFFFFF",
