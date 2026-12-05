@@ -57,6 +57,7 @@ jobs:
         run: |
           mkdir -p public/caption-test production/out
           cp production/voice/test10/alignment/words.json public/caption-test/words.json
+          cp production/voice/test10/voice.wav public/caption-test/voice.wav
 
       - name: Install Remotion dependencies and type-check
         run: |
