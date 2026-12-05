@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   AbsoluteFill,
+  Audio,
   cancelRender,
   continueRender,
   delayRender,
@@ -48,6 +49,7 @@ export const CaptionSyncTest: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#171717" }}>
+      <Audio src={staticFile("caption-test/voice.wav")} />
       {words !== null ? (
         <Captions
           data={words}
