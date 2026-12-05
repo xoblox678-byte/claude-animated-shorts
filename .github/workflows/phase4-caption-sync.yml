@@ -49,8 +49,9 @@ jobs:
             --threads 4
           test -s production/voice/test10/alignment/words.json
           python tools/validate_words.py \
-            --input production/voice/test10/alignment/words.json \
-            --audio production/voice/test10/voice.wav
+            --words production/voice/test10/alignment/words.json \
+            --script production/scripts/test10.md \
+            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/test10/voice.wav)"
 
       - name: Prepare browser timing data
         run: |
