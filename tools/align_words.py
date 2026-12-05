@@ -236,7 +236,17 @@ def align(tokens: list, recognized: list, audio_seconds=None) -> dict:
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             for k in range(i2 - i1):
-                take(i1 + k, j1 + k, "exact")
+                si, rj = i1 + k, j1 + k
+                # norm() removes punctuation, including decimal points. Do not let
+                # different digit-bearing tokens such as "3.5" and "35" become equal.
+                raw_script, raw_heard = tokens[si], recognized[rj]["word"]
+                if (raw_script != raw_heard
+                        and (any(ch.isdigit() for ch in raw_script)
+                             or any(ch.isdigit() for ch in raw_heard))
+                        and not _similar(s_norm[si], r_norm[rj], raw_script, raw_heard)):
+                    dropped += 1
+                else:
+                    take(si, rj, "exact")
         elif tag == "replace":
             if (i2 - i1) == (j2 - j1):                       # same count: usually the same word, heard or spelled differently
                 for k in range(i2 - i1):
@@ -452,6 +462,14 @@ def _run_self_test() -> int:
     def align_matches_seventy_with_70():
         r = one(["Then", "seventy", "soldiers"], ["then", "70", "soldiers"])
         assert r["kinds"] == ["exact", "fuzzy", "exact"], r["kinds"]
+
+    @test
+    def equal_normalized_decimal_and_integer_are_not_confused():
+        r = one(["Then", "3.5", "soldiers"], ["then", "35", "soldiers"])
+        assert r["kinds"] == ["exact", "interpolated", "exact"], r["kinds"]
+        assert r["stats"]["dropped_extra_words"] == 1, r["stats"]
+        r = one(["Then", "3.5", "soldiers"], ["then", "3.5", "soldiers"])
+        assert r["kinds"] == ["exact", "exact", "exact"], r["kinds"]
 
     @test
     def align_does_not_match_seventy_with_seventeen_or_71():
