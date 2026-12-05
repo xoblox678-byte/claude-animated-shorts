@@ -1,4 +1,4 @@
-name: Phase 2 - Kokoro voice
+name: Phase 2 - Kokoro voice (Adam 1.15)
 on:
   workflow_dispatch:
 
@@ -39,7 +39,8 @@ jobs:
           assert info.channels == 1, info
           assert info.frames > 24000, info
           assert meta["engine"] == "kokoro", meta
-          assert meta["voice"] == "af_heart", meta
+          assert meta["voice"] == "am_adam", meta
+assert meta["speed"] == 1.15, meta
           print(info)
           print(meta)
           PY
