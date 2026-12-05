@@ -6,11 +6,11 @@ The bridge short is the existing visual/technical template; its 67-second runtim
 
 ## Team workflow
 
-- **ChatGPT writes:** researches the chosen topic, checks facts, writes the narration, and supplies the scene-by-scene creative brief.
-- **Claude 1 makes videos:** animation, editing, captions, sound integration, rendering, and QA.
-- **Claude 2 makes videos:** the same complete production responsibilities as Claude 1. Both Claudes use the same approved script and creative brief.
+- **ChatGPT writes and coordinates:** researches topics, checks facts, writes narration and scene briefs, and handles repository coding/debugging where possible.
+- **Claude 2 is the active video maker:** animation, editing, captions, sound integration, rendering, and QA.
+- **Claude 1 is inactive for now** because its usage limit is unavailable. Its previous work remains in the repository.
 
-Read `production/CREATIVE_BRIEF.md` before starting any new video. It is the shared source of truth for roles, style, narration, captions, handoff files, and production checks.
+Read `production/CREATIVE_BRIEF.md` and `production/CLAUDE2_HANDOFF.md` before starting Video 1. They are the source of truth for roles, style, approved narration, handoff files, and production checks.
 
 ## Creative target
 
@@ -22,7 +22,8 @@ The reference is for broad creative direction only. Do not copy its scripts, exa
 
 | Path | What it is |
 |---|---|
-| `production/CREATIVE_BRIEF.md` | Shared creative direction, team roles, and handoff contract |
+| `production/CREATIVE_BRIEF.md` | Shared creative direction, roles, and production contract |
+| `production/CLAUDE2_HANDOFF.md` | Focused current assignment and production status for Claude 2 |
 | `video.config.json` | Current runtime, resolution, caption, voice, and render settings |
 | `SKILL.md` | Original cartoon 3D short workflow and technical look guide |
 | `src/videos/bridge/` | Existing bridge short: world, characters, ink, lens blur, grade, story/camera |
@@ -46,7 +47,7 @@ Kokoro's emotion range is limited; scripts and punctuation should create express
 ## Production principles
 
 1. ChatGPT supplies a fact-checked, production-ready script and scene brief.
-2. Both Claude video makers use that same approved package.
+2. Claude 2 uses that approved package to produce the video.
 3. Render a short preview and inspect the actual frames and audio before full production.
 4. Run type checks, render validation, caption/audio synchronization, and frame QA.
 5. Report only what was actually rendered and checked.
