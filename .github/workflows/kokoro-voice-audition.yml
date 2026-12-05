@@ -21,30 +21,20 @@ jobs:
         run: python -m pip install -r tools/requirements-kokoro.txt
       - name: Test voice generator
         run: python tools/generate_voice.py --self-test
-      - name: Generate Michael sample
+      - name: Generate deep energetic Onyx sample
         run: |
-          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_michael/voice.wav --voice am_michael
-      - name: Generate Fenrir baseline sample
+          python tools/generate_voice.py --script production/scripts/audition_excited_story.md --out production/voice/audition/am_onyx_deep/voice.wav --voice am_onyx --speed 1.08
+      - name: Generate deep energetic Adam sample
         run: |
-          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_fenrir/voice.wav --voice am_fenrir
-      - name: Generate Fenrir energetic sample
-        run: |
-          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_fenrir_energy/voice.wav --voice am_fenrir --speed 1.15
-      - name: Generate Fenrir excited-storyteller sample
-        run: |
-          python tools/generate_voice.py --script production/scripts/audition_excited_story.md --out production/voice/audition/am_fenrir_storyteller/voice.wav --voice am_fenrir --speed 1.08
-      - name: Generate Puck sample
-        run: |
-          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_puck/voice.wav --voice am_puck
-      - name: Validate all audition files
+          python tools/generate_voice.py --script production/scripts/audition_excited_story.md --out production/voice/audition/am_adam_deep/voice.wav --voice am_adam --speed 1.08
+      - name: Validate new audition files
         run: |
           python - <<'PY'
           import json
           import soundfile as sf
           from pathlib import Path
-          expected = ("am_michael", "am_fenrir", "am_puck")
-          for voice in expected:
-              wav = Path("production/voice/audition") / voice / "voice.wav"
+          for folder, voice in (("am_onyx_deep", "am_onyx"), ("am_adam_deep", "am_adam")):
+              wav = Path("production/voice/audition") / folder / "voice.wav"
               meta = json.loads(wav.with_suffix(".json").read_text())
               info = sf.info(wav)
               assert info.samplerate == 24000, (voice, info)
@@ -52,24 +42,11 @@ jobs:
               assert info.frames > 24000, (voice, info)
               assert meta["engine"] == "kokoro", (voice, meta)
               assert meta["voice"] == voice, (voice, meta)
-              print(f"{voice}: {info.duration:.2f}s, {info.samplerate} Hz, {info.channels} channel")
-          wav = Path("production/voice/audition/am_fenrir_energy/voice.wav")
-          meta = json.loads(wav.with_suffix(".json").read_text())
-          info = sf.info(wav)
-          assert info.samplerate == 24000 and info.channels == 1 and info.frames > 24000
-          assert meta["engine"] == "kokoro" and meta["voice"] == "am_fenrir"
-          assert meta["speed"] == 1.15, meta
-          print(f"am_fenrir_energy: {info.duration:.2f}s, speed {meta['speed']}")
-          wav = Path("production/voice/audition/am_fenrir_storyteller/voice.wav")
-          meta = json.loads(wav.with_suffix(".json").read_text())
-          info = sf.info(wav)
-          assert info.samplerate == 24000 and info.channels == 1 and info.frames > 24000
-          assert meta["engine"] == "kokoro" and meta["voice"] == "am_fenrir"
-          assert meta["speed"] == 1.08, meta
-          print(f"am_fenrir_storyteller: {info.duration:.2f}s, speed {meta['speed']}")
+              assert meta["speed"] == 1.08, (voice, meta)
+              print(f"{folder}: {info.duration:.2f}s, {info.samplerate} Hz, {info.channels} channel")
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: kokoro-male-voice-auditions
+          name: kokoro-deep-male-auditions
           path: production/voice/audition/
           retention-days: 1
