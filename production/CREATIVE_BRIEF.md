@@ -5,9 +5,9 @@ This file is the shared source of truth for every new short. Read it before writ
 ## Team responsibilities
 
 - **ChatGPT — writer and technical coordinator:** researches the topic, checks facts, writes the approved narration and scene-by-scene creative brief, and handles repository coding, debugging, and technical preparation where possible.
-- **Claude 2 — active video-production lead:** owns scene implementation, animation, editing, captions, sound integration, rendering, and production QA for the current video.
-- **Claude 1 — inactive for now:** its previous work remains in the repository as project history, but do not wait for it or assign new tasks while its usage limit is unavailable.
-- Claude 2 must use the approved script and this same creative brief. Do not silently change the story, factual claims, narration, or target style. Ask ChatGPT only when a real creative or technical blocker requires a decision.
+- **Claude 4 — active video-production lead:** owns scene implementation, animation, editing, captions, sound integration, rendering, and production QA for the current video.
+- **Claude 1 and Claude 2 — unavailable for new work for now:** their previous work remains in the repository as project history. Do not wait for them or assign new tasks while their usage limits are unavailable.
+- Claude 4 must use the approved script and this same creative brief. Do not silently change the story, factual claims, narration, or target style. Ask ChatGPT only when a real creative or technical blocker requires a decision.
 
 ## Creative target
 
@@ -37,7 +37,7 @@ For each video, produce a production-ready package:
 
 Do not invent facts, quotations, dialogue presented as historical fact, or visual events. If dialogue is reconstructed for comedy, make it clear it is dramatized and do not attribute it as a real quote.
 
-## Production requirements (Claude 2)
+## Production requirements (Claude 4)
 
 - Read the approved script and all visual beats before starting.
 - Preserve the narration text exactly unless ChatGPT approves a revision.
@@ -47,7 +47,7 @@ Do not invent facts, quotations, dialogue presented as historical fact, or visua
 - Render a short preview first. Inspect actual frames and listen to the audio; a successful workflow status alone is not visual or audio approval.
 - Run type-checks, render validation, caption/audio sync checks, and frame QA. Report failures honestly.
 - Deliver the MP4 plus the script, shot plan, voice metadata, word timings, and QA report. State what was actually rendered and checked.
-- Conserve usage: do not spend turns on repeated summaries, cosmetic reviews, or asking the user to paste repository files. ChatGPT can handle repository text/code changes directly. Use Claude 2's time for actual video-production work.
+- Conserve usage: do not spend turns on repeated summaries, cosmetic reviews, or asking the user to paste repository files. ChatGPT can handle repository text/code changes directly. Use Claude 4's time for actual video-production work.
 
 ## Handoff format
 
