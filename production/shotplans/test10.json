@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "test10",
+  "description": "10-second test. Route M: an edit list that plays chosen frame ranges of the ORIGINAL bridge timeline. Cuts follow the voice (word anchors); the animation inside each segment is the original's.",
+  "route": "M-edit-list",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 300,
+  "voice": {
+    "script": "production/scripts/test10.md",
+    "words": "production/voice/test10/words.json",
+    "audioFile": "voice/test10/voice.wav"
+  },
+  "rules": {
+    "cutLeadFrames": 2,
+    "wordMatching": "lowercase, punctuation removed",
+    "frameRounding": "floor(seconds * fps + 0.5), same as JavaScript Math.round for positive numbers",
+    "sourceFrames": "frame numbers of the original BridgeShort timeline (templates/bridge/story.ts, 30 fps)",
+    "playback": "local frame = test frame - testStart + sourceStart (nested Sequence, verified in Remotion 4.0.548 Player)"
+  },
+  "segments": [
+    {
+      "id": "S1",
+      "description": "Wide aerial of the town and bridge, slow push-in, daylight.",
+      "cutOn": null,
+      "testStart": 0,
+      "sourceStart": 140,
+      "sourceShot": 2,
+      "sourceShotRange": [134, 283],
+      "sourceNote": "Starts after the original 4-frame flash (frames 130-133).",
+      "sample": { "testStart": 0, "length": 74, "sourceStart": 140 }
+    },
+    {
+      "id": "S2",
+      "description": "Soldiers marching across the bridge, medium shot of the front row.",
+      "cutOn": { "word": "Then", "occurrence": 1, "offsetFrames": -2 },
+      "sourceStart": 534,
+      "sourceShot": 5,
+      "sourceShotRange": [534, 643],
+      "sample": { "testStart": 74, "length": 106, "sourceStart": 534 }
+    },
+    {
+      "id": "S3",
+      "description": "Medium shot of the front row; faces change from grin to nervous.",
+      "cutOn": { "word": "What", "occurrence": 1, "offsetFrames": -2 },
+      "alignInternal": { "sourceFrame": 880, "toWord": "wrong", "occurrence": 1, "offsetFrames": -2 },
+      "sourceShot": 7,
+      "sourceShotRange": [823, 987],
+      "sourceNote": "Original expression swap (grin to nervous) happens at original frame 880.",
+      "sample": { "testStart": 180, "length": 70, "sourceStart": 850 }
+    },
+    {
+      "id": "S4",
+      "description": "Close insert at the anchor bolt: the original snap and 7-frame camera kick land on 'Everything.'.",
+      "cutOn": { "word": "Everything", "occurrence": 1, "offsetFrames": -2 },
+      "alignInternal": { "sourceFrame": 1039, "toWord": "everything", "occurrence": 1, "offsetFrames": 0 },
+      "sourceShot": 8,
+      "sourceShotRange": [987, 1134],
+      "sourceMustEndBefore": 1091,
+      "sourceNote": "The original deck drop starts at original frame 1091, so this segment must end before it.",
+      "sample": { "testStart": 250, "length": 50, "sourceStart": 1037 }
+    }
+  ],
+  "overlays": [
+    {
+      "id": "flash",
+      "type": "white_flash",
+      "testFrame": 250,
+      "frames": 4,
+      "opacity": [1, 0.75, 0.45, 0.2],
+      "note": "New overlay in the test composition; same 4-frame values the original uses at its own flash."
+    },
+    {
+      "id": "captions",
+      "type": "captions",
+      "component": "src/captions/Captions.tsx",
+      "wordsFile": "production/voice/test10/words.json",
+      "strictRender": true,
+      "strictPreview": false
+    }
+  ],
+  "knownLimits": [
+    "Expression changes, camera moves and the snap come from the original timeline; only cut positions and source offsets follow the voice.",
+    "The original deck drop (original frame 1091) is not shown in this test.",
+    "Source ranges must stay inside one original shot, otherwise the original's crossfade or flash would appear.",
+    "Visuals are unverified until a still frame is rendered in a later batch."
+  ]
+}
