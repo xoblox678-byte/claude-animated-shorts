@@ -142,7 +142,16 @@ def _similar(a: str, b: str, raw_a=None, raw_b=None) -> bool:
     if a_digits or b_digits:
         va = _number_from_digits(raw_a) if a_digits else _number_from_words(a)
         vb = _number_from_digits(raw_b) if b_digits else _number_from_words(b)
-        return va is not None and vb is not None and va == vb
+        if va is not None and vb is not None:
+            return va == vb
+        # Preserve identical decimals, percentages, money, and ordinals when only
+        # surrounding punctuation differs. Do not normalize internal punctuation:
+        # 3.5 must still never match 35.
+        if a_digits and b_digits:
+            clean_a = raw_a.strip(".,;:!?\\\"'()[]")
+            clean_b = raw_b.strip(".,;:!?\\\"'()[]")
+            return clean_a == clean_b
+        return False
     va, vb = _number_from_words(a), _number_from_words(b)
     if va is not None or vb is not None:                 # a number word is only ever matched to the same number
         return va is not None and vb is not None and va == vb
@@ -470,6 +479,14 @@ def _run_self_test() -> int:
         assert r["stats"]["dropped_extra_words"] == 1, r["stats"]
         r = one(["Then", "3.5", "soldiers"], ["then", "3.5", "soldiers"])
         assert r["kinds"] == ["exact", "exact", "exact"], r["kinds"]
+
+    @test
+    def numeric_tokens_match_when_only_surrounding_punctuation_differs():
+        for script_word, heard_word in (("3.5,", "3.5"), ("50%,", "50%"), ("$20.", "$20"), ("2nd,", "2nd")):
+            r = one(["Then", script_word, "soldiers"], ["then", heard_word, "soldiers"])
+            assert r["kinds"] == ["exact", "exact", "exact"], (script_word, heard_word, r["kinds"])
+        r = one(["Then", "3.5", "soldiers"], ["then", "35", "soldiers"])
+        assert r["kinds"] == ["exact", "interpolated", "exact"], r["kinds"]
 
     @test
     def align_does_not_match_seventy_with_seventeen_or_71():
