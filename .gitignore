@@ -20,3 +20,8 @@ rclone.conf
 
 # system junk
 .DS_Store
+
+# remotion / render temp output
+out/
+.remotion/
+remotion-webpack-bundle-*
