@@ -32,8 +32,8 @@
   },
   "voice": {
     "engine": "kokoro",
-    "voiceName": "af_heart",
-    "speed": 1.0,
+    "voiceName": "am_adam",
+    "speed": 1.15,
     "wordTimingTool": "faster-whisper",
     "wordTimingModel": "small"
   },
