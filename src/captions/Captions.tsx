@@ -78,7 +78,7 @@ function loadLocalFont(): Promise<void> {
   return fontLoad;
 }
 
-function useCaptionFont(strict: boolean): void {
+function useCaptionFont(enabled: boolean, strict: boolean): void {
   const [handle] = useState(() =>
     delayRender("Loading local Montserrat font", {
       timeoutInMilliseconds: 30000,
@@ -94,6 +94,11 @@ function useCaptionFont(strict: boolean): void {
         continueRender(handle);
       }
     };
+
+    if (!enabled) {
+      release();
+      return;
+    }
 
     loadLocalFont()
       .then(release)
@@ -112,7 +117,7 @@ function useCaptionFont(strict: boolean): void {
 
         release();
       });
-  }, [handle, strict]);
+  }, [enabled, handle, strict]);
 }
 
 // --------------------------------------------------
@@ -746,7 +751,7 @@ export const Captions: React.FC<CaptionsProps> = ({
     ...style,
   };
 
-  useCaptionFont(strict);
+  useCaptionFont(s.fontFamily === CAPTION_FONT_FAMILY, strict);
 
   const pages = React.useMemo(() => {
     const settingsResult = validateSettings({
@@ -837,7 +842,9 @@ export const Captions: React.FC<CaptionsProps> = ({
     return null;
   }
 
-  const text = page.words.map((word) => word.text).join(" ");
+  // Reveal each word only when its own aligned start frame is reached.
+  const visibleWords = page.words.filter((word) => frame >= word.startFrame);
+  const text = visibleWords.map((word) => word.text).join(" ");
 
   const popScale = interpolate(
     frame - page.startFrame,
