@@ -26,7 +26,13 @@ def read_script(path: Path) -> str:
         raise ValueError(
             f"{path}: expected {SCRIPT_START} ... {SCRIPT_END} markers"
         )
-    text = " ".join(source[start + len(SCRIPT_START):end].split())
+    text = source[start + len(SCRIPT_START):end]
+    # Bracketed directions are production notes, never spoken narration.
+    text = re.sub(r"\[[^\]]*\]", " ", text)
+    # Treat dashes and ellipses as word boundaries for TTS/token alignment.
+    text = re.sub(r"[\\u2010-\\u2015\\u2212-]", " ", text)
+    text = re.sub(r"(?:\\.{2,}|\\u2026)", " ", text)
+    text = " ".join(text.split())
     if not text:
         raise ValueError(f"{path}: script block is empty")
     return text
@@ -42,6 +48,8 @@ def self_test() -> None:
             encoding="utf-8",
         )
         assert read_script(path) == "Hello, world."
+        path.write_text(f"{SCRIPT_START}Hello [shocked] world—not Sicily… really.{SCRIPT_END}", encoding="utf-8")
+        assert read_script(path) == "Hello world not Sicily really."
         path.write_text("No markers", encoding="utf-8")
         try:
             read_script(path)
