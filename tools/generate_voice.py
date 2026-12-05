@@ -56,7 +56,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--script", type=Path, help="Markdown file with SCRIPT markers")
     parser.add_argument("--out", type=Path, help="Output WAV path")
-    parser.add_argument("--voice", help="Override voice.config.json voiceName")
+    parser.add_argument("--voice", help="Override video.config.json voiceName")
     parser.add_argument("--speed", type=float, help="Override video.config.json voice speed")
     parser.add_argument("--force", action="store_true", help="Replace existing output files")
     parser.add_argument("--self-test", action="store_true", help="Run tests without loading Kokoro")
