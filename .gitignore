@@ -7,6 +7,7 @@ production/out/*
 production/out/*.mp4
 production/voice/**/*.wav
 production/voice/**/*.mp3
+production/voice/**/voice.json
 
 # free 3D models, downloaded by the cloud job instead
 public/bridge/kenney/
