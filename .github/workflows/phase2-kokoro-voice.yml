@@ -40,7 +40,7 @@ jobs:
           assert info.frames > 24000, info
           assert meta["engine"] == "kokoro", meta
           assert meta["voice"] == "am_adam", meta
-assert meta["speed"] == 1.15, meta
+          assert meta["speed"] == 1.15, meta
           print(info)
           print(meta)
           PY
