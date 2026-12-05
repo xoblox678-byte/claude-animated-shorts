@@ -1,6 +1,15 @@
 name: Phase 4 - caption synchronization
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/phase4-caption-sync.yml"
+      - "video.config.json"
+      - "production/scripts/test10.md"
+      - "tools/generate_voice.py"
+      - "tools/align_words.py"
+      - "tools/validate_words.py"
+      - "src/videos/caption-test/**"
 
 jobs:
   caption-sync:
@@ -48,6 +57,14 @@ jobs:
             --language en \
             --threads 4
           test -s production/voice/test10/alignment/words.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path("production/voice/test10/voice.json").read_text())
+          assert meta["voice"] == "am_adam", meta
+          assert meta["speed"] == 1.15, meta
+          print(f"Confirmed production voice: {meta['voice']} at {meta['speed']}x")
+          PY
           python tools/validate_words.py \
             --words production/voice/test10/alignment/words.json \
             --script production/scripts/test10.md \
