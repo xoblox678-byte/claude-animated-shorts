@@ -30,6 +30,9 @@ jobs:
       - name: Generate Fenrir energetic sample
         run: |
           python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_fenrir_energy/voice.wav --voice am_fenrir --speed 1.15
+      - name: Generate Fenrir extra-energy sample
+        run: |
+          python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_fenrir_extra_energy/voice.wav --voice am_fenrir --speed 1.3
       - name: Generate Puck sample
         run: |
           python tools/generate_voice.py --script production/scripts/test10.md --out production/voice/audition/am_puck/voice.wav --voice am_puck
@@ -57,6 +60,13 @@ jobs:
           assert meta["engine"] == "kokoro" and meta["voice"] == "am_fenrir"
           assert meta["speed"] == 1.15, meta
           print(f"am_fenrir_energy: {info.duration:.2f}s, speed {meta['speed']}")
+          wav = Path("production/voice/audition/am_fenrir_extra_energy/voice.wav")
+          meta = json.loads(wav.with_suffix(".json").read_text())
+          info = sf.info(wav)
+          assert info.samplerate == 24000 and info.channels == 1 and info.frames > 24000
+          assert meta["engine"] == "kokoro" and meta["voice"] == "am_fenrir"
+          assert meta["speed"] == 1.3, meta
+          print(f"am_fenrir_extra_energy: {info.duration:.2f}s, speed {meta['speed']}")
           PY
       - uses: actions/upload-artifact@v4
         with:
