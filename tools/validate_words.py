@@ -67,10 +67,16 @@ def read_script(path) -> str:
     b = text.find(SCRIPT_END)
     if a < 0 or b < 0 or b < a:
         raise ValueError(f"{path}: missing the {SCRIPT_START} ... {SCRIPT_END} markers")
-    return " ".join(text[a + len(SCRIPT_START):b].split())
+    text = text[a + len(SCRIPT_START):b]
+    # Remove bracketed delivery notes and split punctuation that can merge caption tokens.
+    text = re.sub(r"\\[[^\\]]*\\]", " ", text)
+    text = re.sub(r"[\\u2010-\\u2015\\u2212-]", " ", text)
+    text = re.sub(r"(?:\\.{2,}|\\u2026)", " ", text)
+    return " ".join(text.split())
 
 
 def script_tokens(script_text: str) -> list:
+    # read_script() already removes stage notes and separates dash/ellipsis boundaries.
     return script_text.split()
 
 
