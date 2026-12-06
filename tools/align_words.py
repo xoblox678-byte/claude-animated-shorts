@@ -593,6 +593,8 @@ def main(argv=None) -> int:
         return 2
 
     result = align(tokens, recognized, audio_seconds)
+    if os.environ.get("ALIGN_DEBUG") == "1":
+        print("WHISPER TRANSCRIPT: " + " ".join(str(item.get("word", "")) for item in recognized), flush=True)
     data = {"version": 1, "language": args.language, "generator": "tools/align_words.py", "words": result["words"]}
     validation = validate_words(data, script_text, audio_seconds)
 
