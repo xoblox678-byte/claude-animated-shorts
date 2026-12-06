@@ -62,7 +62,7 @@ def wav_seconds(path: str) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
-def recognize(wav_path: str, model_name: str, language: str, threads: int, prompt: str) -> list:
+def recognize(wav_path: str, model_name: str, language: str, threads: int) -> list:
     """Run faster-whisper on the CPU. Returns [{"word","start","end","probability"}, ...]."""
     from faster_whisper import WhisperModel  # imported here so the tests do not need it
 
@@ -72,9 +72,10 @@ def recognize(wav_path: str, model_name: str, language: str, threads: int, promp
         language=language,
         beam_size=5,
         word_timestamps=True,
-        vad_filter=False,                    # keep short suspense pauses
+        vad_filter=True,                     # remove long silent regions that can destabilize word timestamps
         condition_on_previous_text=False,
-        initial_prompt=prompt,               # the script text helps spelling and numbers
+        # Do not feed the full script as an initial prompt: it caused Whisper to hallucinate
+        # script-like words that were not actually present in the audio.
     )
     out = []
     for seg in segments:                     # segments is a generator: this runs the model
@@ -587,7 +588,7 @@ def main(argv=None) -> int:
                 audio_seconds = wav_seconds(wav)
                 if recognized is None:
                     threads = args.threads or (os.cpu_count() or 2)
-                    recognized = recognize(wav, args.model, args.language, threads, script_text)
+                    recognized = recognize(wav, args.model, args.language, threads)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
