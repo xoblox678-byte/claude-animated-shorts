@@ -1,0 +1,144 @@
+name: Video 3 - D.B. Cooper
+
+on:
+  push:
+    branches:
+      - video03-db-cooper
+    paths:
+      - ".github/workflows/video03-db-cooper.yml"
+      - "production/scripts/video03_db_cooper.md"
+      - "src/videos/db-cooper/**"
+      - "src/Root.tsx"
+      - "src/captions/**"
+      - "video.config.json"
+      - "tools/generate_voice.py"
+      - "tools/align_words.py"
+      - "tools/validate_words.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video03-db-cooper
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            tools/requirements-kokoro.txt
+            tools/requirements.txt
+
+      - name: Install audio and video system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install Python voice and alignment tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements-kokoro.txt
+          python -m pip install -r tools/requirements.txt
+
+      - name: Check voice and alignment helpers
+        run: |
+          python tools/generate_voice.py --self-test
+          python tools/align_words.py --self-test
+          python tools/validate_words.py --self-test
+
+      - name: Generate D.B. Cooper narration
+        run: |
+          python tools/generate_voice.py \
+            --script production/scripts/video03_db_cooper.md \
+            --out production/voice/db-cooper/voice.wav
+
+      - name: Check actual narration duration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path("production/voice/db-cooper/voice.json").read_text())
+          seconds = float(meta["durationSeconds"])
+          print(f"Kokoro narration: {seconds:.2f} seconds")
+          if not 30 <= seconds <= 45:
+              raise SystemExit(f"Narration is {seconds:.2f}s; target is 30-45s. Do not silently speed up or cut the approved script.")
+          if meta["voice"] != "am_adam" or meta["speed"] != 1.15:
+              raise SystemExit(f"Unexpected voice settings: {meta}")
+          PY
+
+      - name: Align every narration word
+        run: |
+          python tools/align_words.py \
+            --audio production/voice/db-cooper/voice.wav \
+            --script production/scripts/video03_db_cooper.md \
+            --out-dir production/voice/db-cooper/alignment \
+            --model small \
+            --language en \
+            --threads 4
+          test -s production/voice/db-cooper/alignment/words.json
+          python tools/validate_words.py \
+            --words production/voice/db-cooper/alignment/words.json \
+            --script production/scripts/video03_db_cooper.md \
+            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/db-cooper/voice.wav)"
+
+      - name: Prepare Remotion media
+        run: |
+          mkdir -p public/db-cooper production/out
+          cp production/voice/db-cooper/voice.wav public/db-cooper/voice.wav
+          cp production/voice/db-cooper/alignment/words.json public/db-cooper/words.json
+
+      - name: Install Node dependencies and type-check
+        run: |
+          npm ci
+          npm run typecheck
+          npm run compositions
+
+      - name: Render the D.B. Cooper short
+        run: |
+          npx remotion render src/index.ts DBCooper production/out/db-cooper.mp4 \
+            --codec=h264 --log=error
+
+      - name: Verify the MP4
+        run: |
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration \
+            -of json production/out/db-cooper.mp4 > production/out/render-info.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          info = json.loads(Path("production/out/render-info.json").read_text())
+          video = info["streams"][0]
+          duration = float(info["format"]["duration"])
+          assert video["codec_name"] == "h264", video
+          assert video["width"] == 1080 and video["height"] == 1920, video
+          assert video["r_frame_rate"] == "30/1", video
+          assert 44.9 <= duration <= 45.1, duration
+          assert Path("production/out/db-cooper.mp4").stat().st_size > 250_000
+          print(f"Verified H.264 {duration:.2f}s, {video['width']}x{video['height']} at {video['r_frame_rate']}")
+          PY
+
+      - name: Upload finished video and production files
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-cooper-video3
+          path: |
+            production/out/db-cooper.mp4
+            production/out/render-info.json
+            production/voice/db-cooper/voice.wav
+            production/voice/db-cooper/voice.json
+            production/voice/db-cooper/alignment/words.json
+            production/voice/db-cooper/alignment/align_report.md
+          retention-days: 7
