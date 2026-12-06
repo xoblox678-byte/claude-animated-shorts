@@ -32,7 +32,9 @@ def read_script(path: Path) -> str:
     # Treat dashes and ellipses as word boundaries for TTS/token alignment.
     text = re.sub(r"[\u2010-\u2015\u2212-]", " ", text)
     text = re.sub(r"(?:\.{2,}|\u2026)", " ", text)
-    text = " ".join(text.split())
+    # Preserve paragraph boundaries so Kokoro synthesizes manageable sentence groups.
+    paragraphs = [" ".join(part.split()) for part in re.split(r"\n\s*\n", text.strip()) if part.strip()]
+    text = "\n".join(paragraphs)
     if not text:
         raise ValueError(f"{path}: script block is empty")
     return text
@@ -50,6 +52,8 @@ def self_test() -> None:
         assert read_script(path) == "Hello, world."
         path.write_text(f"{SCRIPT_START}Hello [shocked] world—not Sicily… really.{SCRIPT_END}", encoding="utf-8")
         assert read_script(path) == "Hello world not Sicily really."
+        path.write_text(f"{SCRIPT_START}First sentence.\\n\\nSecond sentence.{SCRIPT_END}", encoding="utf-8")
+        assert read_script(path) == "First sentence.\\nSecond sentence."
         path.write_text("No markers", encoding="utf-8")
         try:
             read_script(path)
