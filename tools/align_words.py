@@ -100,6 +100,31 @@ def _spread(indices: list, tokens: list, t0: float, t1: float, times: list) -> N
         cursor += span
 
 
+def _repair_order(times: list, tokens: list) -> int:
+    """Whisper can report several words with the SAME (or a backwards) start time, usually zero-length
+    words next to a silence trimmed by the VAD filter. Captions need strictly increasing starts, so each
+    such run of words is re-spread over the time the run really occupies (the run's first start up to
+    the next trustworthy start). Nothing is dropped and the audio span is never extended past the next
+    word. Returns how many words were moved."""
+    n, moved, a = len(times), 0, 1
+    while a < n:
+        if times[a][0] >= times[a - 1][0] + MIN_WORD_SECONDS - 1e-9:
+            a += 1
+            continue
+        first = a - 1                                    # the run starts at the word BEFORE the first bad start
+        b = a
+        while b < n and times[b][0] < times[b - 1][0] + MIN_WORD_SECONDS - 1e-9:
+            b += 1
+        t0 = times[first][0]
+        t1 = max(times[k][1] for k in range(first, b))
+        if b < n and times[b][0] > t0:
+            t1 = min(t1, times[b][0]) if times[b][0] - t0 >= MIN_WORD_SECONDS * (b - first) else t1
+        _spread(list(range(first, b)), tokens, t0, t1, times)
+        moved += b - first
+        a = b
+    return moved
+
+
 _ONES = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen".split())}
@@ -297,6 +322,8 @@ def align(tokens: list, recognized: list, audio_seconds=None) -> dict:
             kind[k] = "interpolated"
         i = j
 
+    order_repaired = _repair_order(times, tokens)
+
     # tidy: trim tiny overlaps, then round
     words = []
     for i in range(n):
@@ -324,6 +351,7 @@ def align(tokens: list, recognized: list, audio_seconds=None) -> dict:
             "spread": kind.count("spread"),
             "interpolated": kind.count("interpolated"),
             "dropped_extra_words": dropped,
+            "order_repaired": order_repaired,
             "match_ratio": round(matched / n, 3) if n else 0.0,
         },
     }
@@ -341,7 +369,7 @@ def build_report(result: dict, validation: dict, model: str, language: str) -> s
         f"- Script words: {st['script_words']}   |   words Whisper heard: {st['recognized_words']}",
         f"- Exact matches: {st['exact']}   |   fuzzy matches (spelled differently): {st['fuzzy']}",
         f"- Spread over a span: {st['spread']}   |   interpolated (missed by Whisper): {st['interpolated']}",
-        f"- Extra words dropped: {st['dropped_extra_words']}   |   match ratio: {st['match_ratio']}",
+        f"- Extra words dropped: {st['dropped_extra_words']}   |   words re-spread to fix non-increasing starts: {st['order_repaired']}   |   match ratio: {st['match_ratio']}",
         "",
     ]
     check = [(w, k, p) for w, k, p in zip(result["words"], result["kinds"], result["probabilities"])
@@ -527,6 +555,34 @@ def _run_self_test() -> int:
                 assert got == code, (name, got)
             assert Path(tmp, "out_good", "words.json").exists()
             assert Path(tmp, "out_bad", "words.rejected.json").exists() and not Path(tmp, "out_bad", "words.json").exists()
+
+    @test
+    def repeated_start_times_are_repaired_not_dropped():
+        # Whisper-style output: "the man bought" all reported at the same instant
+        rec = [{"word": w, "start": st, "end": en, "probability": 0.9} for w, st, en in
+               [("the", 0.30, 0.30), ("man", 0.30, 0.30), ("bought", 0.30, 0.90), ("a", 0.90, 1.00), ("ticket", 1.00, 1.50)]]
+        r = align(["The", "man", "bought", "a", "ticket"], rec, 3.0)
+        w = r["words"]
+        assert [x["text"] for x in w] == ["The", "man", "bought", "a", "ticket"]
+        assert all(b["start"] > a["start"] for a, b in zip(w, w[1:])), w
+        assert all(a["end"] <= b["start"] + 1e-6 for a, b in zip(w, w[1:])), w
+        assert w[0]["start"] == 0.3 and w[2]["end"] <= 0.9 + 1e-6, w
+        assert r["stats"]["order_repaired"] == 3, r["stats"]
+        assert not validate_words({"words": w}, "The man bought a ticket", 3.0)["errors"]
+
+    @test
+    def backwards_start_time_is_repaired():
+        rec = [{"word": w, "start": st, "end": en, "probability": 0.9} for w, st, en in
+               [("this", 1.0, 1.3), ("bridge", 0.9, 1.5), ("looks", 1.5, 1.8)]]
+        w = align(["This", "bridge", "looks"], rec, 3.0)["words"]
+        assert all(b["start"] > a["start"] for a, b in zip(w, w[1:])), w
+        assert not validate_words({"words": w}, "This bridge looks", 3.0)["errors"]
+
+    @test
+    def clean_timings_are_left_untouched():
+        r = one(["a", "b", "c"], ["a", "b", "c"])
+        assert r["stats"]["order_repaired"] == 0
+        assert [(x["start"], x["end"]) for x in r["words"]] == [(0.0, 0.4), (0.5, 0.9), (1.0, 1.4)], r["words"]
 
     failed = 0
     for fn in tests:
