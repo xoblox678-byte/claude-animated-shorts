@@ -233,7 +233,7 @@ export const DBCooper: React.FC = () => {
       0,
       anchorFrame(words.words, "November", 1, fps) ?? 180,
       anchorFrame(words.words, "His", 1, fps) ?? 360,
-      anchorFrame(words.words, "Then", 1, fps) ?? 510,
+      anchorFrame(words.words, "Then", 2, fps) ?? 510,
       anchorFrame(words.words, "And", 2, fps) ?? 690,
       anchorFrame(words.words, "Years", 1, fps) ?? 870,
       anchorFrame(words.words, "But", 1, fps) ?? 1050,
