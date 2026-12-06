@@ -52,8 +52,8 @@ def self_test() -> None:
         assert read_script(path) == "Hello, world."
         path.write_text(f"{SCRIPT_START}Hello [shocked] world—not Sicily… really.{SCRIPT_END}", encoding="utf-8")
         assert read_script(path) == "Hello world not Sicily really."
-        path.write_text(f"{SCRIPT_START}First sentence.\\n\\nSecond sentence.{SCRIPT_END}", encoding="utf-8")
-        assert read_script(path) == "First sentence.\\nSecond sentence."
+        path.write_text(f"{SCRIPT_START}First sentence.\n\nSecond sentence.{SCRIPT_END}", encoding="utf-8")
+        assert read_script(path) == "First sentence.\nSecond sentence."
         path.write_text("No markers", encoding="utf-8")
         try:
             read_script(path)
