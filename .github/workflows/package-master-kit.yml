@@ -1,0 +1,28 @@
+name: Package reusable shorts kit
+
+on:
+  push:
+    branches: [video03-db-cooper]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Create clean reusable source ZIP
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=animated-shorts-kit/ HEAD -o dist/animated-shorts-master-kit.zip
+          unzip -l dist/animated-shorts-master-kit.zip | tail -n 5
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: animated-shorts-master-kit
+          path: dist/animated-shorts-master-kit.zip
+          if-no-files-found: error
+          retention-days: 30
