@@ -84,7 +84,7 @@ jobs:
             --audio production/voice/db-cooper/voice.wav \
             --script production/scripts/video03_db_cooper.md \
             --out-dir production/voice/db-cooper/alignment \
-            --model small.en \
+            --model medium.en \
             --language en \
             --threads 4
           test -s production/voice/db-cooper/alignment/words.json
