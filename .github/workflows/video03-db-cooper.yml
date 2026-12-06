@@ -87,13 +87,13 @@ jobs:
             --model small.en \
             --language en \
             --threads 4
-  env:
-    ALIGN_DEBUG: "1"
           test -s production/voice/db-cooper/alignment/words.json
           python tools/validate_words.py \
             --words production/voice/db-cooper/alignment/words.json \
             --script production/scripts/video03_db_cooper.md \
             --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/db-cooper/voice.wav)"
+        env:
+          ALIGN_DEBUG: "1"
 
       - name: Prepare Remotion media
         run: |
