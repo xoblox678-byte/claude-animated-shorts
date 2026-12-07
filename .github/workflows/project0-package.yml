@@ -1,0 +1,77 @@
+name: Package Project 0
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/project0-package.yml'
+      - 'README.md'
+      - 'SKILL.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'video.config.json'
+      - 'src/**'
+      - 'tools/**'
+      - 'blender/**'
+      - 'production/**'
+      - 'docs/**'
+      - 'references/STYLE_BIBLE.md'
+      - 'templates/**'
+      - '.gitignore'
+      - '.nvmrc'
+      - 'LICENSE'
+      - 'remotion.config.ts'
+      - 'tsconfig.json'
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build clean Project 0 folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p Project-0
+          rsync -a             --exclude='.git/'             --exclude='node_modules/'             --exclude='out/*.mp4'             --exclude='out/*.wav'             --exclude='__pycache__/'             --exclude='*.pyc'             --exclude='.DS_Store'             ./ Project-0/
+          rm -rf Project-0/Project-0
+          cat > Project-0/PROJECT-0-START-HERE.md <<'EOF'
+          # Project 0 — Animated Shorts Production Kit
+
+          This is the consolidated project package from the GitHub main branch.
+
+          ## Core renderer
+          Remotion is the verified final video renderer. The GitHub Actions smoke test checks a lightweight 2-second Remotion render and MP4 encoding. It does not certify every story scene.
+
+          ## Blender
+          Blender files are included under `blender/`. Blender is an optional 3D scene renderer for generating scene footage. It is not yet wired to replace Remotion or automatically convert every existing Remotion scene. Install Blender separately on a desktop/laptop; Android is for managing the project, not running Blender renders.
+
+          ## Requirements
+          - Node.js 24.x
+          - Python 3.12
+          - FFmpeg
+          - Kokoro dependencies listed in `tools/requirements-kokoro.txt`
+          - Blender 4.x+ only for optional Blender scene rendering (target 5.3.0, not runtime-verified here)
+
+          ## Setup
+          1. Extract this ZIP.
+          2. Install Node 24 and Python 3.12 on a supported computer.
+          3. Run `npm ci`.
+          4. Run `npm run typecheck`.
+          5. Run `npm run compositions`.
+          6. Read `SKILL.md`, `production/CREATIVE_BRIEF.md`, and `references/STYLE_BIBLE.md` before creating a story.
+
+          ## Voice and captions
+          Project voice preference: Kokoro `am_adam`, speed 1.15. Keep narration as one continuous take. Captions are configured for short 1–2 word bursts in the lower third.
+
+          ## Validation status
+          The main-branch GitHub Actions run verified TypeScript, composition listing, Python self-tests, the lightweight Remotion smoke render, and MP4 metadata. The full BridgeShort story scene and Blender sample have not been certified by that run.
+          EOF
+          cd Project-0
+          zip -qr ../Project-0.zip .
+          unzip -t ../Project-0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Project-0
+          path: Project-0.zip
+          retention-days: 7
