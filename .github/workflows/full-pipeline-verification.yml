@@ -82,7 +82,7 @@ jobs:
       - name: Render short Remotion smoke test
         run: |
           mkdir -p out
-          npx remotion render src/index.ts BridgeShort out/pipeline-smoke.mp4 --codec=h264
+          npx remotion render src/index.ts PipelineSmoke out/pipeline-smoke.mp4 --codec=h264
 
       - name: Verify rendered MP4
         run: |
