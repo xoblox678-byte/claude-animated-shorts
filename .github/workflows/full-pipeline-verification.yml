@@ -1,4 +1,5 @@
 name: Full pipeline verification
+# Triggered by a workflow-file update after the workflow is registered on main.
 
 on:
   workflow_dispatch:
