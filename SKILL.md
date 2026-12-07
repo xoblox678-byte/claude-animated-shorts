@@ -20,16 +20,17 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
 - Never say the channel's name in a voice-over or description.
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+## Current customized production rules (authoritative)
+The repository's current settings in `production/CREATIVE_BRIEF.md` and `video.config.json` override all legacy defaults in this original skill:
+- English narration; preserve the approved script exactly.
+- Runtime 30–40 seconds; 1080x1920 at 30 fps (do not use the legacy 55–70 s / 1440x2560 target).
+- Captions are ON: synchronize bold white, dark-outlined captions to Faster-Whisper word timings, usually 1–2 words at a time, around the configured 68% vertical position.
+- Voice is Kokoro `am_adam` at speed `1.15`, delivered as one continuous, energetic, expressive narration take.
+- Use original music and sound effects; keep narration clear and dominant. Follow the current mix settings in the creative brief/config rather than legacy mix values.
+- Inspect actual rendered frames and listen to audio. A green workflow status alone is not visual/audio approval.
+- Do not require paid services or paid verification. The budget is PHP 0.
+- Save work at each meaningful milestone and report exactly which checks passed or failed.
+- Once the user approves the script, proceed with production without repeatedly asking for approval of unchanged material.
 
 ## Pipeline
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
