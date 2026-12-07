@@ -1,0 +1,114 @@
+name: Full pipeline verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/full-pipeline-verification.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "src/**"
+      - "tools/**"
+      - "video.config.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-pipeline-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            tools/requirements.txt
+            tools/requirements-kokoro.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          node --version
+          python --version
+          ffmpeg -version | head -n 1
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: List Remotion compositions
+        run: npm run compositions
+
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements.txt
+
+      - name: Python syntax checks
+        run: |
+          python -m py_compile tools/align_words.py tools/validate_words.py tools/generate_voice.py
+
+      - name: Alignment regression tests
+        run: python tools/align_words.py --self-test
+
+      - name: Word validator regression tests
+        run: python tools/validate_words.py --self-test
+
+      - name: Kokoro generator self-test
+        run: python tools/generate_voice.py --self-test
+
+      - name: Render short Remotion smoke test
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts PipelineSmoke out/pipeline-smoke.mp4 --codec=h264
+
+      - name: Verify rendered MP4
+        run: |
+          test -s out/pipeline-smoke.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json out/pipeline-smoke.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of json out/pipeline-smoke.mp4
+          python - <<'PY'
+          import json, subprocess
+          p = "out/pipeline-smoke.mp4"
+          raw = subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p], text=True)
+          d = json.loads(raw)
+          v = next(s for s in d["streams"] if s["codec_type"] == "video")
+          a = next((s for s in d["streams"] if s["codec_type"] == "audio"), None)
+          assert v["codec_name"] == "h264", v
+          assert (int(v["width"]), int(v["height"])) == (1080, 1920), v
+          assert v["r_frame_rate"] == "30/1", v
+          assert a is not None and a["codec_name"] == "aac", a
+          duration = float(d["format"]["duration"])
+          assert duration > 0, duration
+          print(f"PASS: {p}, {duration:.2f}s, H.264 1080x1920 30fps + AAC")
+          PY
+
+      - name: Upload smoke-test video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-smoke-mp4
+          path: out/pipeline-smoke.mp4
+          if-no-files-found: warn
+          retention-days: 3
