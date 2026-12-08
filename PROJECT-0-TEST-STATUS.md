@@ -62,7 +62,7 @@ A previous Phase 1 visual-check run (run 47952836586, commit 8c058db) also compl
 
 ## Current status
 
-**REAL-PIPELINE DIAGNOSTIC PASSED; production visual QA still open.** The new Project 0 Test — Real Pipeline workflow completed successfully on 2026-12-08.
+**BASELINE REAL-PIPELINE DIAGNOSTIC PASSED; ASSET-FALLBACK FIX AWAITS RERUN; production visual QA still open.** The new Project 0 Test — Real Pipeline workflow completed successfully on 2026-12-08.
 
 - Workflow run: 47971413876
 - Tested commit: be92f9bfa4ce653354b83956c95d9b1656ff6f73
@@ -75,7 +75,7 @@ A previous Phase 1 visual-check run (run 47952836586, commit 8c058db) also compl
 - CaptionSyncTest rendered a 10.01-second H.264 video at 1080x1920, 30 fps, with an audio stream.
 - Artifact Project-0-Real-Pipeline-Test was uploaded successfully (1,650,317 bytes; expires 2026-12-09T02:36:20Z).
 
-**Known warning requiring follow-up:** the BridgeShort logs show 404 requests for the Kenney GLB props under public/bridge/kenney (trees, plants, stalls, lanterns, cart, windmill, canoe, etc.). The run still passed because the scene has procedural/optional asset handling, but those external prop models were not present in the repository. This must be resolved or explicitly documented as intentional fallback before calling the visual package production-ready.
+**Asset-gap fix committed; rerun required:** the BridgeShort scene previously attempted to fetch Kenney GLB files that are not included in this public fork. The scene now uses deterministic local procedural stand-ins for market props (cart, stalls, bench, lantern, windmill, canoe), while vegetation and banners remain procedural. `loadKit()` no longer makes doomed GLB requests. This removes the missing-file dependency and 404 noise without adding third-party binaries or paid services. The fix is in commits `3263b044b415666b2cc06e68941f680d6f3506fd` and `ebaa0fece42e412105615d2264c5af62f0206a0a`. **The updated code has not yet been validated by a new GitHub Actions run**, so do not call the fix verified until the real-pipeline workflow is rerun and passes.
 
 This automated test checks that representative renders are non-blank; it does not judge composition, character acting, shot continuity, captions visually, or voice energy. A person must inspect the actual artifact frames/video and listen to the WAV. The prior substitute video outside the repository pipeline remains invalid as a Project 0 test.
 
