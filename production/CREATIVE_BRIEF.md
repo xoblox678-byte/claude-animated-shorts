@@ -31,7 +31,7 @@ For each video, produce a production-ready package:
 2. **Hook:** open with the strangest or most surprising true fact. No greetings or introductory filler.
 3. **Narration:** conversational, punchy English, with contractions and short sentences. Build curiosity and escalate stakes. Use shocked reactions where the moment earns them, not in every sentence.
 4. **Structure:** hook → quick context → escalating events → reveal/explanation → consequence or ironic payoff. End on a strong final line.
-5. **Length:** write to the configured 30–40 second target. Aim around 115–220 spoken words, then validate against the generated audio; do not pad with filler. The final rendered narration must run 30–60 seconds.
+5. **Length:** write to the configured 30–60 second target. Aim around 115–220 spoken words, then validate against the generated audio; do not pad with filler. The final rendered narration must run 30–60 seconds.
 6. **Visual direction:** for each beat, specify character action/expression, environment/props, camera framing/movement, and any sound cue. Visuals should act out the story rather than merely repeat the narration.
 7. **Voice notes:** mark only meaningful delivery changes (e.g. [shocked], [whisper], [deadpan]); these are performance notes and must not be read aloud by the TTS.
 
