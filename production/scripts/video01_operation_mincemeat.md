@@ -1,7 +1,7 @@
 # Video 1 — The Man Who Never Was
 
 **Status:** Primary production script — replaces earlier Video 1 topic drafts  
-**Target:** 30–40 seconds, vertical 9:16, 30 fps  
+**Target:** 30–60 seconds, vertical 9:16, 30 fps  
 **Voice:** Kokoro `am_adam`, speed `1.15`  
 **Style:** Original RicksClips-inspired animated commentary: fast hook, dramatic spy-story escalation, expressive 2D characters in cinematic 3D environments, and a final identity reveal.
 
@@ -39,7 +39,7 @@ The Nazis were tricked by a man who was already dead. In nineteen forty-three, B
 - Captions: bold white with dark outline, synchronized to Faster-Whisper word timings. Emphasize “ALREADY DEAD,” “FAKE INVASION PLANS,” and “GLYNDWR MICHAEL.”
 - Use original music and sound effects; narration stays dominant.
 - No graphic corpse imagery, no invented quotations, and no claim that the operation alone won the war. Describe it as a successful deception that helped divert German forces from Sicily.
-- Timing remains provisional until Kokoro audio and word timings are generated. Preserve the configured 1.15 voice speed; tighten visual holds if the rendered narration exceeds 40 seconds.
+- Timing remains provisional until Kokoro audio and word timings are generated. Preserve the configured 1.15 voice speed; adjust visual holds only if needed to keep the final narration-led edit within 30–60 seconds.
 
 ## Fact-check notes
 
