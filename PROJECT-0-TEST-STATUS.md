@@ -78,22 +78,26 @@ Visual spot-check performed on the downloaded artifact after this run: BridgeSho
 
 ## Current status
 
-**PROCEDURAL ASSET-FALLBACK FIX PASSED THE REAL-PIPELINE RERUN; production visual QA still open.** The new Project 0 Test — Real Pipeline workflow completed successfully on 2026-12-08.
+**The procedural asset-fallback fix passed the latest real-pipeline rerun. Project 0 production QA remains open.**
 
-- Workflow run: 47971413876
-- Tested commit: be92f9bfa4ce653354b83956c95d9b1656ff6f73
-- All 16 workflow steps completed successfully.
-- Node.js 24 and Python 3.12 setup, npm ci, pinned Python dependencies, TypeScript, Remotion composition listing, and Python self-tests passed.
-- Actual Kokoro generated a 7.70-second mono 24 kHz WAV using voice am_adam at speed 1.15.
-- Faster-Whisper generated 20 word timings; validation reported 0 errors and 0 warnings. Last word ended at 6.84 seconds in 7.70 seconds of audio.
-- Remotion rendered the ThreeCanvasSmoke composition; the extracted frame had 4,808 distinct colours.
-- BridgeShort rendered frames 0 and 1000 at 540x960; they had 129,805 and 47,387 distinct colours.
-- CaptionSyncTest rendered a 10.01-second H.264 video at 1080x1920, 30 fps, with an audio stream.
-- Artifact Project-0-Real-Pipeline-Test was uploaded successfully (1,650,317 bytes; expires 2026-12-09T02:36:20Z).
+The authoritative post-fix run is:
 
-**Asset-gap fix verified by rerun:** the BridgeShort scene previously attempted to fetch Kenney GLB files that are not included in this public fork. It now uses deterministic local procedural stand-ins for market props (cart, stalls, bench, lantern, windmill, canoe), while vegetation and banners remain procedural. `loadKit()` no longer makes missing GLB requests. This removes the missing-file dependency without adding third-party binaries or paid services. The fix is in commits `3263b044b415666b2cc06e68941f680d6f3506fd` and `ebaa0fece42e412105615d2264c5af62f0206a0a`. The new real-pipeline run passed and the BridgeShort frames rendered without the earlier Kenney 404 warnings.
+- Workflow run: [47973132538](https://github.com/xoblox678-byte/claude-animated-shorts/actions/runs/47973132538)
+- Tested commit: `2b933e6b428fd51c185e01f8cf3ff675173b3048`
+- Result: success; all workflow steps completed successfully.
+- This is the run that tested the procedural asset-fallback fix. Do not cite run `47971413876` as verification of that fix: it tested commit `be92f9bfa4ce653354b83956c95d9b1656ff6f73`, which predates the fix commits.
 
-This automated test checks that representative renders are non-blank; it does not judge composition, character acting, shot continuity, captions visually, or voice energy. A person must inspect the actual artifact frames/video and listen to the WAV. The prior substitute video outside the repository pipeline remains invalid as a Project 0 test.
+The successful run's recorded checks and artifact spot-check are listed in **Latest real-pipeline rerun after the asset fix** above. The run's result is evidence for the automated checks only; it does not approve the full story or voice performance.
+
+### Remaining work before Project 0 can be called complete
+
+- Review the actual story across the full rendered runtime, not just the two spot-checked BridgeShort frames.
+- Listen to the generated Kokoro `am_adam` audio and decide whether its delivery has enough energy. File generation alone is not voice approval.
+- Complete and validate the actual 30–60 second production story. The 10-second CaptionSyncTest is a technical diagnostic, not a finished story.
+- For Video 1 (Operation Mincemeat), confirm the final narration duration, verify the shot plan matches the implemented renderer, build the story visuals, and perform visual/audio QA.
+- Record any failures and fixes, then rerun the relevant checks.
+
+**Do not mark Project 0 complete** until the production story, full visual review, audio review, and required QA are actually finished. The earlier substitute video made with Flite, estimated timings, and a canvas renderer is invalid and does not count as a Project 0 test.
 
 ## Files to read before continuing
 
