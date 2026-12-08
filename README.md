@@ -10,7 +10,7 @@ The bridge short is the existing visual/technical template; its 67-second runtim
 - **Claude 4 is the active video maker:** animation, editing, captions, sound integration, rendering, and QA.
 - **Claude 1 and Claude 2 are unavailable for new work for now** because their usage limits are unavailable; their previous work remains in the repository.
 
-Read `production/CREATIVE_BRIEF.md` and `production/CLAUDE4_HANDOFF.md` before starting Video 1. They are the source of truth for roles, style, approved narration, handoff files, and production checks.
+Read `PROJECT-0-TEST-STATUS.md`, `production/CREATIVE_BRIEF.md`, and the applicable video handoff before continuing. They are the shared source of truth for roles, style, approved narration, handoff files, and production checks.
 
 ## Creative target
 
