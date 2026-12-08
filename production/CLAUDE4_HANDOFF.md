@@ -24,7 +24,7 @@
 ## Your task
 
 1. Inspect the repo and identify the simplest reliable production path that preserves the approved style and narration.
-2. Generate the actual Kokoro narration using `am_adam` at speed `1.15`; measure its real duration. If it falls outside 30–40 seconds, report the measured duration and ask ChatGPT to revise the script rather than silently rewriting it.
+2. Generate the actual Kokoro narration using `am_adam` at speed `1.15`; measure its real duration. If it falls outside 30–60 seconds, report the measured duration and ask ChatGPT to revise the script rather than silently rewriting it.
 3. Generate word-level timings with Faster-Whisper and validate every spoken token against the normalized script.
 4. Create `production/shotplans/video01_operation_mincemeat.json` using a schema supported by the actual renderer. Do not copy the bridge-only `test10.json` schema unless the implementation truly supports it.
 5. Build the seven scenes with expressive outlined 2D characters inside detailed cinematic 3D environments. Prioritize a compelling opening frame, readable props, dynamic camera movement, synchronized captions, and the final identity reveal.
@@ -36,7 +36,7 @@
 
 - Preserve the approved narration and historical claims. Ask ChatGPT before changing them.
 - No paid services; project budget is zero.
-- Output target: 1080x1920, 30 fps, 9:16, 30–40 seconds.
+- Output target: 1080x1920, 30 fps, 9:16, 30–60 seconds.
 - Voice: Kokoro `am_adam`, speed `1.15`.
 - Captions: bold white with a dark outline, word-synchronized, generally one or two words at a time.
 - Keep corpse imagery non-graphic. Do not invent historical quotations or present dramatized dialogue as fact.
