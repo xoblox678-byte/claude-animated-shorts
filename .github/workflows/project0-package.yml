@@ -5,7 +5,7 @@ on:
 
 jobs:
   package:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build clean Project 0 folder
@@ -13,7 +13,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p Project-0
-          rsync -a             --exclude='.git/'             --exclude='node_modules/'             --exclude='out/*.mp4'             --exclude='out/*.wav'             --exclude='__pycache__/'             --exclude='*.pyc'             --exclude='.DS_Store'             ./ Project-0/
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='node_modules/' \
+            --exclude='blender/' \
+            --exclude='out/*.mp4' \
+            --exclude='out/*.wav' \
+            --exclude='__pycache__/' \
+            --exclude='*.pyc' \
+            --exclude='.DS_Store' \
+            ./ Project-0/
           rm -rf Project-0/Project-0
           cat > Project-0/PROJECT-0-START-HERE.md <<'EOF'
           # Project 0 — Animated Shorts Production Kit
@@ -53,4 +62,4 @@ jobs:
         with:
           name: Project-0
           path: Project-0.zip
-          retention-days: 7
+          retention-days: 1
