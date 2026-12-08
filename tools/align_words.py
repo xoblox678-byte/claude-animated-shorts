@@ -74,7 +74,7 @@ def recognize(wav_path: str, model_name: str, language: str, threads: int, promp
         word_timestamps=True,
         vad_filter=False,                    # keep short suspense pauses
         condition_on_previous_text=False,
-        initial_prompt=prompt,               # the script text helps spelling and numbers
+        initial_prompt=None,                 # do not feed the full script: it can bias Whisper into hallucinating prompted words
     )
     out = []
     for seg in segments:                     # segments is a generator: this runs the model
