@@ -47,7 +47,7 @@ Do not invent facts, quotations, dialogue presented as historical fact, or visua
 - Render a short preview first. Inspect actual frames and listen to the audio; a successful workflow status alone is not visual or audio approval.
 - Run type-checks, render validation, caption/audio sync checks, and frame QA. Report failures honestly.
 - Deliver the MP4 plus the script, shot plan, voice metadata, word timings, and QA report. State what was actually rendered and checked.
-- Conserve usage: do not spend turns on repeated summaries, cosmetic reviews, or asking the user to paste repository files. ChatGPT can handle repository text/code changes directly. Use Claude 4's time for actual video-production work.
+- Conserve usage: do not spend turns on repeated summaries, cosmetic reviews, or asking the user to paste repository files. ChatGPT can handle repository text/code changes directly. Use the active Claude account's time for actual video-production work.
 
 ## Handoff format
 
