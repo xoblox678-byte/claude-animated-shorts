@@ -85,7 +85,7 @@ jobs:
             --audio production/voice/video01/voice.wav \
             --script production/scripts/video01_operation_mincemeat.md \
             --out-dir production/voice/video01/alignment \
-            --model small \
+            --model medium \
             --language en \
             --threads 4
           test -s production/voice/video01/alignment/words.json
