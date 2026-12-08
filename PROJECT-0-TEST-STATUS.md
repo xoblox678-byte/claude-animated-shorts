@@ -1,0 +1,70 @@
+# Project 0 Test — shared status and handoff
+
+## Purpose
+
+This is the shared handoff for **all seven Claude accounts**. Any available account must be able to continue from the same repository state without restarting work or inventing a substitute pipeline.
+
+## Important distinction
+
+- **Project 0 Test** is the diagnostic package and repeatable test process.
+- **Project 0** is the final production-ready package. It must not be declared complete until the required tests and production checks pass.
+
+The ZIP created by **Package Project 0 Test** is only a source-code package. A successful ZIP build is not proof that the animation pipeline works.
+
+## Authoritative real-pipeline test
+
+Run the manual GitHub Actions workflow:
+
+.github/workflows/project0-real-test.yml
+
+It is named **Project 0 Test — Real Pipeline**. On GitHub:
+
+1. Open the repository's **Actions** tab.
+2. Select **Project 0 Test — Real Pipeline**.
+3. Tap **Run workflow** on the main branch.
+4. Wait for the run to finish. A green run means only the checks listed below passed.
+5. Download the **Project-0-Real-Pipeline-Test** artifact before its one-day expiry.
+
+The workflow uses the standard ubuntu-latest GitHub-hosted runner and installs dependencies from the repository's lockfiles/requirements. It is manually triggered only. It does not require a paid service, payment card, API key, or private voice recording.
+
+## What the real-pipeline workflow checks
+
+- Node.js 24 from .nvmrc and locked npm installation with npm ci.
+- TypeScript compilation and registered Remotion compositions.
+- Python syntax and regression tests for voice generation, alignment, and word validation.
+- Actual Kokoro synthesis using am_adam at speed 1.15 (not Flite or another fallback voice).
+- Actual Faster-Whisper small word alignment from the generated WAV.
+- Script-to-word matching and timing validation.
+- A real Remotion + Three.js diagnostic render, including a check that a rendered frame is not blank/uniform.
+- A real Remotion caption test using the generated Kokoro WAV and Faster-Whisper timings, with H.264, 1080x1920, 30 fps, and an audio-stream check.
+
+## What it does NOT prove
+
+Even a green run does not approve every story scene, prove the full BridgeShort story is visually correct, judge whether Adam's delivery sounds energetic enough, or certify a finished 30–60 second story. A person must still inspect the rendered preview and listen to the audio. The diagnostic composition is not a substitute for the actual story renderer.
+
+## Non-negotiable production rules
+
+- Use the repository's real Remotion + Three.js pipeline.
+- Use Kokoro am_adam at 1.15 and Faster-Whisper. Never substitute Flite, browser speech, estimated word timing, or a separate canvas renderer and call it a Project 0 test.
+- Keep the narration as one continuous take.
+- Preserve the approved script unless the user authorizes a change.
+- Keep all services free (₱0). Do not add paid APIs, hosted services, or payment requirements.
+- Keep GitHub Actions manually triggered only and use standard ubuntu-latest runners.
+- Do not commit private user voice recordings or secrets.
+- Do not claim a check passed unless its actual log and output artifact show that it passed.
+- If any step fails, report the exact failing step and error, fix the cause, and rerun the real-pipeline workflow. Do not work around a failure by creating a substitute video.
+
+## Current status
+
+**NOT YET VERIFIED.** The real-pipeline workflow has been added, but it must be run on GitHub Actions. The previous substitute video made outside the repository pipeline does not count as a Project 0 test.
+
+## Files to read before continuing
+
+1. PROJECT-0-TEST-STATUS.md (this file)
+2. README.md
+3. production/CREATIVE_BRIEF.md
+4. video.config.json
+5. SKILL.md
+6. .github/workflows/project0-real-test.yml
+
+Any Claude account continuing this project must first check the latest main commit and the latest real-pipeline workflow result. Do not rely on a stale ZIP or another account's summary when newer repository evidence exists.
