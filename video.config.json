@@ -35,7 +35,7 @@
     "voiceName": "am_adam",
     "speed": 1.15,
     "wordTimingTool": "faster-whisper",
-    "wordTimingModel": "small"
+    "wordTimingModel": "medium"
   },
   "audio": {
     "targetLufs": -17
