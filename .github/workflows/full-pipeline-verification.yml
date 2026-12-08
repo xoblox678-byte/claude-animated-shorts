@@ -1,18 +1,6 @@
 name: Full pipeline verification
-# Triggered by a workflow-file update after the workflow is registered on main.
-
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/full-pipeline-verification.yml"
-      - "package.json"
-      - "package-lock.json"
-      - "tsconfig.json"
-      - "src/**"
-      - "tools/**"
-      - "video.config.json"
 
 permissions:
   contents: read
@@ -23,7 +11,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
