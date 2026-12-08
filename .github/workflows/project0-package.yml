@@ -2,26 +2,6 @@ name: Package Project 0
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/project0-package.yml'
-      - 'README.md'
-      - 'SKILL.md'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'video.config.json'
-      - 'src/**'
-      - 'tools/**'
-      - 'blender/**'
-      - 'production/**'
-      - 'docs/**'
-      - 'references/STYLE_BIBLE.md'
-      - 'templates/**'
-      - '.gitignore'
-      - '.nvmrc'
-      - 'LICENSE'
-      - 'remotion.config.ts'
-      - 'tsconfig.json'
 
 jobs:
   package:
@@ -43,15 +23,14 @@ jobs:
           ## Core renderer
           Remotion is the verified final video renderer. The GitHub Actions smoke test checks a lightweight 2-second Remotion render and MP4 encoding. It does not certify every story scene.
 
-          ## Blender
-          Blender files are included under `blender/`. Blender is an optional 3D scene renderer for generating scene footage. It is not yet wired to replace Remotion or automatically convert every existing Remotion scene. Install Blender separately on a desktop/laptop; Android is for managing the project, not running Blender renders.
-
-          ## Requirements
+          ## Core requirements
           - Node.js 24.x
+          - Remotion 4.x and Three.js (installed by `npm ci`)
           - Python 3.12
           - FFmpeg
           - Kokoro dependencies listed in `tools/requirements-kokoro.txt`
-          - Blender 4.x+ only for optional Blender scene rendering (target 5.3.0, not runtime-verified here)
+
+          Blender is excluded from the Project 0 master package. The core production and rendering path is Node.js 24 + Remotion + Three.js.
 
           ## Setup
           1. Extract this ZIP.
@@ -65,7 +44,7 @@ jobs:
           Project voice preference: Kokoro `am_adam`, speed 1.15. Keep narration as one continuous take. Captions are configured for short 1–2 word bursts in the lower third.
 
           ## Validation status
-          The main-branch GitHub Actions run verified TypeScript, composition listing, Python self-tests, the lightweight Remotion smoke render, and MP4 metadata. The full BridgeShort story scene and Blender sample have not been certified by that run.
+          The main-branch GitHub Actions run verified TypeScript, composition listing, Python self-tests, the lightweight Remotion smoke render, and MP4 metadata. The full BridgeShort story scene has not been certified by that run.
           EOF
           cd Project-0
           zip -qr ../Project-0.zip .
