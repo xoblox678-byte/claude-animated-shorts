@@ -423,6 +423,46 @@ const bannerProp = (b: Batch, name: string, x0: number, y: number, z0: number, h
 
 // ---------------- Kenney props ----------------
 const boxes = new Map<THREE.Object3D, THREE.Box3>();
+/** Local, dependency-free stand-ins for optional Kenney props. These keep the story set dressed
+ * when the optional GLB files are unavailable (offline builds / clean public forks). Units are 1 m tall. */
+const fallbackProp = (name: string): THREE.Object3D | null => {
+  const g = new THREE.Group();
+  const mat = (color: string) => new THREE.MeshLambertMaterial({ color });
+  const wood = mat("#9b6942"), dark = mat("#59483b"), cloth = mat(name.includes("green") ? "#548b54" : "#b94f43");
+  const metal = mat("#555b63"), gold = mat("#d4ad58"), water = mat("#8b9fa6");
+  const box = (x: number, y: number, z: number, sx: number, sy: number, sz: number, m: THREE.Material) => {
+    const o = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); o.position.set(x, y, z); g.add(o);
+  };
+  const cyl = (x: number, y: number, z: number, rt: number, rb: number, h: number, m: THREE.Material, seg = 12) => {
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); g.add(o);
+  };
+  if (name === "cart") {
+    box(0, 0.42, 0, 0.82, 0.22, 0.52, wood);
+    for (const x of [-0.39, 0.39]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.09, 16), dark); w.rotation.z = Math.PI/2; w.position.set(x,0.25,0); g.add(w); }
+    box(0,0.12,-0.48,0.08,0.08,0.9,wood); box(0,0.12,-0.83,0.07,0.07,0.5,wood);
+  } else if (name.startsWith("stall-")) {
+    for (const x of [-0.45,0.45]) for (const z of [-0.35,0.35]) box(x,0.48,z,0.07,0.96,0.07,wood);
+    box(0,0.35,0,1.05,0.12,0.85,wood);
+    box(0,0.88,0,1.18,0.13,0.95,cloth);
+    box(0,0.18,0,0.9,0.28,0.62,dark);
+  } else if (name === "stall-bench") {
+    box(0,0.48,0,1.0,0.12,0.32,wood);
+    for (const x of [-0.4,0.4]) for (const z of [-0.1,0.1]) box(x,0.23,z,0.08,0.46,0.08,dark);
+  } else if (name === "lantern") {
+    cyl(0,0.48,0,0.025,0.035,0.96,dark,8);
+    box(0,0.7,0,0.18,0.22,0.18,gold);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15,0.12,4),dark); cap.position.y=0.88; g.add(cap);
+  } else if (name === "windmill") {
+    cyl(0,0.42,0,0.22,0.34,0.84,wood,8);
+    box(0,0.72,0.22,0.08,0.62,0.035,wood); box(0,0.72,0.22,0.62,0.08,0.035,wood);
+    cyl(0,0.72,0.27,0.09,0.09,0.12,metal);
+  } else if (name === "canoe") {
+    const hull = new THREE.Mesh(new THREE.SphereGeometry(0.5,16,8),water); hull.scale.set(0.18,0.12,0.5); hull.position.y=0.12; g.add(hull);
+    box(0,0.18,0,0.22,0.04,0.18,wood);
+  } else return null;
+  return g;
+};
+
 /** place a Kenney model with its base on y, scaled to height h (left out when it would stand in front of the lens).
  *  Trees, bushes and hedges are drawn as cartoon vegetation, banners as painted cloth instead (MAT pass). */
 export const prop = (b: Batch, kit: Kit, name: string, x: number, y: number, z: number, h: number, yaw = 0) => {
@@ -435,7 +475,7 @@ export const prop = (b: Batch, kit: Kit, name: string, x: number, y: number, z: 
     addVeg(b, vk, x, y, z, h, x * 92.7 + z * 31.3 + yaw * 1000, d > 200 ? 2 : Math.abs(z) > 45 && d > 60 ? 1 : 0);
     return;
   }
-  const o = kit[name];
+  const o = kit[name] ?? fallbackProp(name);
   if (!o) return;
   let box = boxes.get(o);
   if (!box) { box = new THREE.Box3().setFromObject(o); boxes.set(o, box); }
@@ -455,7 +495,7 @@ export const kitClone = (kit: Kit, name: string, h: number): THREE.Object3D | nu
     grp.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.castShadow = false; m.receiveShadow = true; m.matrixAutoUpdate = true; } });
     return grp;
   }
-  const o = kit[name];
+  const o = kit[name] ?? fallbackProp(name);
   if (!o) return null;
   let box = boxes.get(o);
   if (!box) { box = new THREE.Box3().setFromObject(o); boxes.set(o, box); }
