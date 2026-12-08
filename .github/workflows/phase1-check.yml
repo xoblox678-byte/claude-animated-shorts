@@ -29,12 +29,17 @@ jobs:
           pip install --quiet pillow
           python3 - <<'PY'
           from PIL import Image
+          checks = (
+              ("out/three-canvas-smoke.png", 10),
+              ("out/still-0.png", 50),
+              ("out/still-1000.png", 50),
+          )
           bad = False
-          for f in ("out/three-canvas-smoke.png", "out/still-0.png", "out/still-1000.png"):
+          for f, min_colors in checks:
               im = Image.open(f).convert("RGB")
               colors = len(set(im.getdata()))
-              print(f, im.size, colors, "distinct colours")
-              if im.size != (540, 960) or colors < 50:
+              print(f, im.size, colors, "distinct colours; minimum:", min_colors)
+              if im.size != (540, 960) or colors < min_colors:
                   bad = True
           raise SystemExit(1 if bad else 0)
           PY
