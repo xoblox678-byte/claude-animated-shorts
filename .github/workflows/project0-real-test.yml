@@ -98,7 +98,7 @@ jobs:
           python tools/validate_words.py \
             --words production/voice/test10/alignment/words.json \
             --script production/scripts/test10.md \
-            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/test10/voice.wav)")
+            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/test10/voice.wav)"
 
       - name: Prepare the actual audio and timing files for Remotion
         run: |
@@ -117,6 +117,21 @@ jobs:
           colors = image.getcolors(maxcolors=2_000_000)
           assert colors is not None and len(colors) > 50, f"Three.js frame appears blank or nearly uniform: {len(colors or [])} colors"
           print(f"PASS: Three.js rendered a non-uniform frame ({len(colors)} distinct colors)")
+          PY
+
+      - name: Render representative frames from the actual BridgeShort story scene
+        run: |
+          npx remotion still src/index.ts BridgeShort production/out/bridge-frame-0000.png --frame=0 --scale=0.5
+          npx remotion still src/index.ts BridgeShort production/out/bridge-frame-1000.png --frame=1000 --scale=0.5
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for path in (Path("production/out/bridge-frame-0000.png"), Path("production/out/bridge-frame-1000.png")):
+              image = Image.open(path).convert("RGB")
+              colors = image.getcolors(maxcolors=2_000_000)
+              assert image.size == (540, 960), (path, image.size)
+              assert colors is not None and len(colors) > 50, f"{path} appears blank/uniform: {len(colors or [])} colors"
+              print(f"PASS: {path.name}, {len(colors)} distinct colors")
           PY
 
       - name: Render the real Kokoro audio plus Faster-Whisper captions
