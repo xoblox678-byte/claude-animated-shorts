@@ -69,4 +69,4 @@ jobs:
           path: |
             production/voice/audition/adam_emotional/ADAM_EMOTIONAL_ONE_FILE.wav
             production/voice/audition/adam_emotional/RATING_ORDER.txt
-          retention-days: 3
+          retention-days: 1
