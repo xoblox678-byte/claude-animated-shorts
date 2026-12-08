@@ -14,7 +14,7 @@ This file is the shared source of truth for every new short. Read it before writ
 Make original animated commentary shorts inspired by the pacing, visual energy, and storytelling feel the user likes in RicksClips. Use the reference for broad creative direction only. Do not copy its scripts, exact scenes, characters, branding, or distinctive assets.
 
 - Vertical 9:16, 1080x1920, 30 fps.
-- Target runtime: 30–40 seconds, as configured in `video.config.json`.
+- Target runtime: 30–60 seconds, as configured in `video.config.json`.
 - Fast, immediately engaging narration: start on the hook; no logo, intro, or slow setup.
 - A deep, energetic male Kokoro narration voice: `am_adam`, speed `1.15`. Delivery should feel expressive and surprised on shock/reveal beats, not monotone. The synthesis voice may have limits; use punctuation and carefully written phrasing rather than claiming an emotion control that the engine does not provide.
 - Expressive, simple 2D doodle/cartoon characters with clear readable faces and physical acting, placed inside detailed, colourful, cinematic 3D environments.
@@ -31,7 +31,7 @@ For each video, produce a production-ready package:
 2. **Hook:** open with the strangest or most surprising true fact. No greetings or introductory filler.
 3. **Narration:** conversational, punchy English, with contractions and short sentences. Build curiosity and escalate stakes. Use shocked reactions where the moment earns them, not in every sentence.
 4. **Structure:** hook → quick context → escalating events → reveal/explanation → consequence or ironic payoff. End on a strong final line.
-5. **Length:** write to the configured 30–40 second target. Aim around 115–145 spoken words, then validate against the generated audio; do not pad with filler.
+5. **Length:** write to the configured 30–40 second target. Aim around 115–220 spoken words, then validate against the generated audio; do not pad with filler. The final rendered narration must run 30–60 seconds.
 6. **Visual direction:** for each beat, specify character action/expression, environment/props, camera framing/movement, and any sound cue. Visuals should act out the story rather than merely repeat the narration.
 7. **Voice notes:** mark only meaningful delivery changes (e.g. [shocked], [whisper], [deadpan]); these are performance notes and must not be read aloud by the TTS.
 
