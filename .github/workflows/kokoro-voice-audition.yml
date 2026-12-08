@@ -1,10 +1,6 @@
 name: Adam emotional voice audition
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/kokoro-voice-audition.yml"
-      - "production/scripts/adam_shocked_audition.md"
 
 jobs:
   audition:
