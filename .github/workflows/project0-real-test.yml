@@ -98,7 +98,7 @@ jobs:
           python tools/validate_words.py \
             --words production/voice/test10/alignment/words.json \
             --script production/scripts/test10.md \
-            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/test10/voice.wav)
+            --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/test10/voice.wav)")
 
       - name: Prepare the actual audio and timing files for Remotion
         run: |
