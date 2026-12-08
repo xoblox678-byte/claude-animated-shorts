@@ -296,6 +296,21 @@ def align(tokens: list, recognized: list, audio_seconds=None) -> dict:
             kind[k] = "interpolated"
         i = j
 
+    # A leading script word can be missed while Whisper timestamps the first heard
+    # word at exactly 0.0. The leading interpolation then has only the minimum
+    # 20 ms available, so move that first recognised word forward by that minimum
+    # boundary only when its existing duration can safely absorb the shift.
+    # This is reported as boundary-adjusted (not exact) and remains subject to
+    # the normal validator; no later words or audio duration are stretched.
+    if n > 1 and kind[0] == "interpolated":
+        for i in range(1, n):
+            if kind[i] in ("exact", "fuzzy") and times[i][0] < times[i - 1][1]:
+                boundary = times[i - 1][1]
+                if times[i][1] - boundary >= MIN_WORD_SECONDS:
+                    times[i] = (boundary, times[i][1])
+                    kind[i] = "boundary-adjusted"
+                break
+
     # tidy: trim tiny overlaps, then round
     words = []
     for i in range(n):
@@ -429,6 +444,21 @@ def _run_self_test() -> int:
         for words in [("eighteen", "thirty", "one"), ("one", "one"), ("hundred",), ("one", "hundred", "and"),
                       ("thousand",), ("one", "thousand", "thousand"), ("twenty", "twenty"), ("every", "thing")]:
             assert f(list(words)) is None, (words, f(list(words)))
+
+    @test
+    def leading_missed_word_gets_a_valid_minimum_boundary():
+        tokens = ["The", "Nazis", "were"]
+        recognized = [
+            {"word": "Nazis", "start": 0.0, "end": 0.56, "probability": 0.9},
+            {"word": "were", "start": 0.56, "end": 0.8, "probability": 0.9},
+        ]
+        r = align(tokens, recognized, 2.0)
+        assert r["kinds"] == ["interpolated", "boundary-adjusted", "exact"], r["kinds"]
+        assert r["words"][0]["start"] == 0.0 and r["words"][0]["end"] == 0.02, r["words"]
+        assert r["words"][1]["start"] == 0.02 and r["words"][1]["end"] == 0.56, r["words"]
+        from validate_words import validate_words
+        checked = validate_words({"words": r["words"]}, "The Nazis were", 2.0)
+        assert checked["errors"] == [], checked["errors"]
 
     @test
     def a_split_word_is_still_spread():
