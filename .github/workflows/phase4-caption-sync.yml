@@ -1,15 +1,6 @@
 name: Phase 4 - caption synchronization
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/phase4-caption-sync.yml"
-      - "video.config.json"
-      - "production/scripts/test10.md"
-      - "tools/generate_voice.py"
-      - "tools/align_words.py"
-      - "tools/validate_words.py"
-      - "src/videos/caption-test/**"
 
 jobs:
   caption-sync:
