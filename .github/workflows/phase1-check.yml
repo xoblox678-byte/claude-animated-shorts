@@ -6,7 +6,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,34 +18,36 @@ jobs:
         run: npm run typecheck
       - name: List compositions
         run: npm run compositions
-      - name: Render isolated ThreeCanvas diagnostic and Bridge stills (half scale)
+      - name: Render ThreeCanvas diagnostic and representative Bridge shots (half scale)
         run: |
           mkdir -p out
           npx remotion still src/index.ts ThreeCanvasSmoke out/three-canvas-smoke.png --frame=30 --scale=0.5
-          npx remotion still src/index.ts BridgeShort out/still-0.png --frame=0 --scale=0.5
-          npx remotion still src/index.ts BridgeShort out/still-1000.png --frame=1000 --scale=0.5
+          for frame in 0 200 350 480 590 750 900 1050 1150 1250 1350 1500 1680 1800 1950 2024; do
+            npx remotion still src/index.ts BridgeShort "out/bridge-${frame}.png" --frame="${frame}" --scale=0.5
+          done
       - name: Check stills are 540x960 and not blank
         run: |
           pip install --quiet pillow
           python3 - <<'PY'
+          from pathlib import Path
           from PIL import Image
-          checks = (
-              ("out/three-canvas-smoke.png", 10),
-              ("out/still-0.png", 50),
-              ("out/still-1000.png", 50),
-          )
+          checks = [(Path("out/three-canvas-smoke.png"), 10)]
+          checks += [(p, 50) for p in sorted(Path("out").glob("bridge-*.png"))]
           bad = False
-          for f, min_colors in checks:
-              im = Image.open(f).convert("RGB")
+          for path, min_colors in checks:
+              im = Image.open(path).convert("RGB")
               colors = len(set(im.getdata()))
-              print(f, im.size, colors, "distinct colours; minimum:", min_colors)
+              print(path, im.size, colors, "distinct colours; minimum:", min_colors)
               if im.size != (540, 960) or colors < min_colors:
                   bad = True
+          if len(checks) != 17:
+              print("Expected 1 ThreeCanvas diagnostic + 16 Bridge stills; found", len(checks))
+              bad = True
           raise SystemExit(1 if bad else 0)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stills
+          name: phase1-visual-samples
           path: out/*.png
           retention-days: 1
