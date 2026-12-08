@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build clean Project 0 folder
+      - name: Build clean Project 0 Test folder
         shell: bash
         run: |
           set -euo pipefail
@@ -39,7 +39,7 @@ jobs:
           - FFmpeg
           - Kokoro dependencies listed in `tools/requirements-kokoro.txt`
 
-          Blender is excluded from the Project 0 master package. The core production and rendering path is Node.js 24 + Remotion + Three.js.
+          Blender is excluded from this Project 0 Test package. The core production and rendering path is Node.js 24 + Remotion + Three.js.
 
           ## Setup
           1. Extract this ZIP.
