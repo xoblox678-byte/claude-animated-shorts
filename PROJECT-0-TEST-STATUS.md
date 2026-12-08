@@ -58,6 +58,8 @@ Even a green run does not approve every story scene, prove the full BridgeShort 
 
 A previous manual Phase 4 workflow run (run 47953787232, commit 0b039cb) completed successfully. Its logs confirm that the real Kokoro generation, Faster-Whisper alignment, Remotion caption render, and MP4 metadata check all completed; the render was 10.01 seconds at 1080x1920 and 30 fps. This is valid evidence for that earlier caption/audio path, but it did not check the Three.js diagnostic or representative BridgeShort story frames.
 
+A previous Phase 1 visual-check run (run 47952836586, commit 8c058db) also completed successfully. Its logs show a non-uniform Three.js diagnostic frame and non-blank BridgeShort stills at frames 0 and 1000 (129,805 and 47,387 distinct colours respectively). That run also completed npm installation, TypeScript checking, and Remotion composition listing. The current Phase 1 workflow has since been expanded to inspect 16 BridgeShort frames, but that expanded version has not yet been run.
+
 ## Current status
 
 **PARTIALLY VERIFIED; comprehensive test pending.** The new Project 0 Test — Real Pipeline workflow has been added and is active on main. It adds the missing Three.js non-blank-frame check and representative BridgeShort still-frame checks to the earlier voice/alignment/caption checks. It has not yet been run. The previous substitute video made outside the repository pipeline does not count as a Project 0 test.
