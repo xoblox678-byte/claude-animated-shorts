@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "id": "video01-operation-mincemeat",
+  "title": "The Man Who Never Was",
+  "status": "production-ready shot brief; final timing must be conformed to generated narration",
+  "script": "production/scripts/video01_operation_mincemeat.md",
+  "runtime": {
+    "minSeconds": 30,
+    "maxSeconds": 60,
+    "fps": 30,
+    "timingSource": "Kokoro am_adam narration WAV plus Faster-Whisper word timings",
+    "doNotGuessWordTimestamps": true
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "visualStyle": "expressive outlined 2D characters inside cinematic colourful 3D environments",
+    "captions": {
+      "enabled": true,
+      "wordsPerBeat": "1-2",
+      "style": "bold white text with dark outline, lower third near 68% vertical position",
+      "timingFile": "generated Faster-Whisper words.json"
+    }
+  },
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_adam",
+    "speed": 1.15,
+    "delivery": "one continuous energetic narration take",
+    "performance": "Immediate hook; build pace through the planted personal effects; slow and become serious on Glyndwr Michael and the final line."
+  },
+  "beats": [
+    {
+      "id": "B1",
+      "anchor": "The Nazis were tricked by a man who was already dead.",
+      "purpose": "Immediate scroll-stopping mystery.",
+      "visual": "Non-graphic uniformed figure floating face-down at a distance in dark moonlit seawater; chained briefcase clearly visible. Keep the figure respectful and non-gory.",
+      "characterAction": "The figure drifts with the swell; briefcase bumps gently against the water.",
+      "camera": "Start on a readable overhead wide shot, then fast controlled push toward the chain and briefcase.",
+      "audio": "Low cinematic impact, wind and water; narration stays foreground.",
+      "captionEmphasis": ["ALREADY DEAD"]
+    },
+    {
+      "id": "B2",
+      "anchor": "In nineteen forty-three, British spies dressed a corpse as a Royal Marines officer and chained a briefcase of fake invasion plans to his body. Then they sent him floating toward Spain.",
+      "purpose": "Explain the deception setup quickly and clearly.",
+      "visual": "Shadowy 1940s intelligence room. Two fictionalized British operatives prepare the uniform, attach the briefcase chain, and review sealed papers. Cut to the body being released into the sea without graphic close-ups.",
+      "characterAction": "Operatives exchange a tense glance; one checks the chain clasp while the other seals the document case.",
+      "camera": "Fast inserts on uniform insignia, chain clasp, wax seal, then a wide sea transition.",
+      "audio": "Soft ticking clock, paper and metal foley, restrained tension bed."
+    },
+    {
+      "id": "B3",
+      "anchor": "The documents claimed the Allies would attack Greece—not Sicily. German intelligence passed the deception along, and German forces shifted toward Greece while the Allies prepared to invade Sicily.",
+      "purpose": "Make the strategic misdirection visually unmistakable.",
+      "visual": "A tabletop map of the Mediterranean. Highlight Greece as the false target and Sicily as the real Allied target. German staff officers examine the recovered papers and move miniature troop markers toward Greece.",
+      "characterAction": "A marker moves toward Greece while a separate Allied marker approaches Sicily.",
+      "camera": "Top-down map shot with quick snap zooms between Greece and Sicily; then a brief medium shot of officers studying the papers.",
+      "audio": "Map-paper movement, marker impacts, music rises. No invented dialogue or quotations."
+    },
+    {
+      "id": "B4",
+      "anchor": "The craziest part? The fake officer had a fake girlfriend, fake letters, even unpaid bills—an entire life planted in his pockets.",
+      "purpose": "Deliver the surprising human-detail escalation with a touch of dark humour.",
+      "visual": "A wallet and personal-effects layout: staged love letters, a fictional fiancée photograph, theatre ticket, bank notice and personal notes. Clearly present these as planted props, not authentic private records.",
+      "characterAction": "A gloved hand flips through each item; the unpaid bill lands last.",
+      "camera": "Rhythmic macro inserts synced to the list; slight comedic punch-in on unpaid bills.",
+      "audio": "Paper flicks and a restrained comedic sting; do not undercut the story."
+    },
+    {
+      "id": "B5",
+      "anchor": "But the final twist is darker: the officer wasn't really Major William Martin. That identity was invented. The man was Glyndwr Michael, a Welshman whose real name stayed hidden for decades.",
+      "purpose": "Reveal the true identity clearly and respectfully.",
+      "visual": "An invented identity card marked MAJOR WILLIAM MARTIN is lifted away, revealing the name GLYNDWR MICHAEL. Transition to a respectful archival-style portrait silhouette and a quiet cemetery setting.",
+      "characterAction": "The hand pauses after revealing the real name; the scene becomes still.",
+      "camera": "Music drops out; slow push-in on GLYNDWR MICHAEL; hold long enough for the name to be read.",
+      "audio": "Single restrained reveal impact, then quiet emotional underscore.",
+      "captionEmphasis": ["GLYNDWR MICHAEL"]
+    },
+    {
+      "id": "B6",
+      "anchor": "The man who never was… was real all along.",
+      "purpose": "End on a memorable emotional payoff.",
+      "visual": "Slow pullback from a respectful cemetery memorial in Spain into a quiet wide shot; fade to black after the final word.",
+      "characterAction": "No extra action or new factual detail; let the reveal breathe.",
+      "camera": "Slow pullback, gentle fade to black.",
+      "audio": "Restrained final note; music resolves after narration."
+    }
+  ],
+  "globalConstraints": [
+    "Preserve the approved narration exactly; remove bracketed performance notes only for TTS synthesis.",
+    "Do not invent dialogue, quotations, extra historical events, or unsupported props presented as authentic.",
+    "Do not depict graphic corpse imagery.",
+    "Do not claim Operation Mincemeat alone won the war; describe it as a successful deception that helped divert German forces from Sicily.",
+    "Use original assets and staging; do not copy another creator's scripts, scenes, characters, branding, or assets.",
+    "Keep narration clear and dominant over music and sound effects.",
+    "Generate the Kokoro voice first, run Faster-Whisper on that exact audio, and conform all cuts and captions to the resulting word timings.",
+    "If the rendered narration is outside 30–60 seconds, report the measured duration and request a script decision rather than silently speeding up the voice or deleting approved lines.",
+    "Inspect rendered frames and listen to the full audio before marking the video approved."
+  ],
+  "deliverables": [
+    "MP4 preview and final render",
+    "exact script copy",
+    "Kokoro voice metadata",
+    "Faster-Whisper words.json",
+    "final shot timing report",
+    "QA report covering visuals, audio, captions, and runtime"
+  ]
+}
