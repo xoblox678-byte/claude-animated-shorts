@@ -7,7 +7,7 @@ description: Make a ~55-70 s vertical cartoon story short in the "2D characters 
 
 ## Customized project overrides — read first
 
-For this repository, `production/CREATIVE_BRIEF.md` is the current source of truth and overrides conflicting defaults below. The customized target for new videos is 30–40 seconds, not the original 55–70-second bridge-demo runtime. The user explicitly wants synchronized captions, so captions are ON for new videos. Use Kokoro `am_adam` at speed `1.15`; the narration should be deep, energetic, and expressive, with shocked reactions on appropriate beats rather than one unvarying tone. ChatGPT is the writer and supplies fact-checked scripts plus scene briefs. Claude 1 and Claude 2 are both full video makers: each may animate, edit, caption, mix, render, and QA a video from the same approved writing package. Do not treat either Claude as only a reviewer. Preserve the user's chosen RicksClips-inspired broad creative direction while making original scripts, characters, scenes, and assets.
+For this repository, `production/CREATIVE_BRIEF.md` is the current source of truth and overrides conflicting defaults below. The customized target for new videos is 30–60 seconds; the original 55–70-second bridge demo is historical reference material, not the runtime target. The user explicitly wants synchronized captions, so captions are ON for new videos. Use Kokoro `am_adam` at speed `1.15`; the narration should be deep, energetic, and expressive, with shocked reactions on appropriate beats rather than one unvarying tone. ChatGPT is the writer and supplies fact-checked scripts plus scene briefs. Claude 1 and Claude 2 are both full video makers: each may animate, edit, caption, mix, render, and QA a video from the same approved writing package. Do not treat either Claude as only a reviewer. Preserve the user's chosen RicksClips-inspired broad creative direction while making original scripts, characters, scenes, and assets.
 
 
 Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
@@ -23,7 +23,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 ## Current customized production rules (authoritative)
 The repository's current settings in `production/CREATIVE_BRIEF.md` and `video.config.json` override all legacy defaults in this original skill:
 - English narration; preserve the approved script exactly.
-- Runtime 30–40 seconds; 1080x1920 at 30 fps (do not use the legacy 55–70 s / 1440x2560 target).
+- Runtime 30–60 seconds; 1080x1920 at 30 fps (do not use the legacy 55–70 s / 1440x2560 target).
 - Captions are ON: synchronize bold white, dark-outlined captions to Faster-Whisper word timings, usually 1–2 words at a time, around the configured 68% vertical position.
 - Voice is Kokoro `am_adam` at speed `1.15`, delivered as one continuous, energetic, expressive narration take.
 - Use original music and sound effects; keep narration clear and dominant. Follow the current mix settings in the creative brief/config rather than legacy mix values.
