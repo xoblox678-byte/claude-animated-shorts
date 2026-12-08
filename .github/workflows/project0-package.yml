@@ -53,7 +53,9 @@ jobs:
           Project voice preference: Kokoro `am_adam`, speed 1.15. Keep narration as one continuous take. Captions are configured for short 1–2 word bursts in the lower third.
 
           ## Validation status
-          The main-branch GitHub Actions run verified TypeScript, composition listing, Python self-tests, the lightweight Remotion smoke render, and MP4 metadata. The full BridgeShort story scene has not been certified by that run.
+          This ZIP workflow only assembles the source package and checks ZIP integrity. It does not install project dependencies or run the animation pipeline.
+          To run the actual Project 0 Test, open GitHub Actions and manually run "Project 0 Test — Real Pipeline". Read PROJECT-0-TEST-STATUS.md for the exact checks and limitations.
+          A green real-pipeline run validates the diagnostic Kokoro + Faster-Whisper + Remotion/Three.js path; it does not certify every finished story scene or replace listening to the audio and inspecting the render.
           EOF
           cd Project-0-Test
           zip -qr ../Project-0-Test.zip .
