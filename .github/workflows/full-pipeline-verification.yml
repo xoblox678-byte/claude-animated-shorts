@@ -1,4 +1,4 @@
-name: Full pipeline verification
+name: Project 0 — Lightweight smoke checks (not end-to-end)
 on:
   workflow_dispatch:
 
