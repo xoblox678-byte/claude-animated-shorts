@@ -62,7 +62,22 @@ A previous Phase 1 visual-check run (run 47952836586, commit 8c058db) also compl
 
 ## Current status
 
-**PARTIALLY VERIFIED; comprehensive test pending.** The new Project 0 Test — Real Pipeline workflow has been added and is active on main. It adds the missing Three.js non-blank-frame check and representative BridgeShort still-frame checks to the earlier voice/alignment/caption checks. It has not yet been run. The previous substitute video made outside the repository pipeline does not count as a Project 0 test.
+**REAL-PIPELINE DIAGNOSTIC PASSED; production visual QA still open.** The new Project 0 Test — Real Pipeline workflow completed successfully on 2026-12-08.
+
+- Workflow run: 47971413876
+- Tested commit: be92f9bfa4ce653354b83956c95d9b1656ff6f73
+- All 16 workflow steps completed successfully.
+- Node.js 24 and Python 3.12 setup, npm ci, pinned Python dependencies, TypeScript, Remotion composition listing, and Python self-tests passed.
+- Actual Kokoro generated a 7.70-second mono 24 kHz WAV using voice am_adam at speed 1.15.
+- Faster-Whisper generated 20 word timings; validation reported 0 errors and 0 warnings. Last word ended at 6.84 seconds in 7.70 seconds of audio.
+- Remotion rendered the ThreeCanvasSmoke composition; the extracted frame had 4,808 distinct colours.
+- BridgeShort rendered frames 0 and 1000 at 540x960; they had 129,805 and 47,387 distinct colours.
+- CaptionSyncTest rendered a 10.01-second H.264 video at 1080x1920, 30 fps, with an audio stream.
+- Artifact Project-0-Real-Pipeline-Test was uploaded successfully (1,650,317 bytes; expires 2026-12-09T02:36:20Z).
+
+**Known warning requiring follow-up:** the BridgeShort logs show 404 requests for the Kenney GLB props under public/bridge/kenney (trees, plants, stalls, lanterns, cart, windmill, canoe, etc.). The run still passed because the scene has procedural/optional asset handling, but those external prop models were not present in the repository. This must be resolved or explicitly documented as intentional fallback before calling the visual package production-ready.
+
+This automated test checks that representative renders are non-blank; it does not judge composition, character acting, shot continuity, captions visually, or voice energy. A person must inspect the actual artifact frames/video and listen to the WAV. The prior substitute video outside the repository pipeline remains invalid as a Project 0 test.
 
 ## Files to read before continuing
 
