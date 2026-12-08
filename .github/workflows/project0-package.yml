@@ -1,4 +1,4 @@
-name: Package Project 0
+name: Package Project 0 Test
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p Project-0
+          mkdir -p Project-0-Test
           rsync -a \
             --exclude='.git/' \
             --exclude='node_modules/' \
@@ -22,10 +22,10 @@ jobs:
             --exclude='__pycache__/' \
             --exclude='*.pyc' \
             --exclude='.DS_Store' \
-            ./ Project-0/
-          rm -rf Project-0/Project-0
-          cat > Project-0/PROJECT-0-START-HERE.md <<'EOF'
-          # Project 0 — Animated Shorts Production Kit
+            ./ Project-0-Test/
+          rm -rf Project-0-Test/Project-0-Test
+          cat > Project-0-Test/PROJECT-0-TEST-START-HERE.md <<'EOF'
+          # Project 0 Test — Animated Shorts Production Kit
 
           This is the consolidated project package from the GitHub main branch.
 
@@ -55,11 +55,11 @@ jobs:
           ## Validation status
           The main-branch GitHub Actions run verified TypeScript, composition listing, Python self-tests, the lightweight Remotion smoke render, and MP4 metadata. The full BridgeShort story scene has not been certified by that run.
           EOF
-          cd Project-0
-          zip -qr ../Project-0.zip .
-          unzip -t ../Project-0.zip
+          cd Project-0-Test
+          zip -qr ../Project-0-Test.zip .
+          unzip -t ../Project-0-Test.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Project-0
-          path: Project-0.zip
+          name: Project-0-Test
+          path: Project-0-Test.zip
           retention-days: 1
