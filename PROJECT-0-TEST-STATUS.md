@@ -74,6 +74,8 @@ A previous Phase 1 visual-check run (run 47952836586, commit 8c058db) also compl
 - No Kenney GLB 404 warnings appeared in the BridgeShort render section.
 - Artifact `Project-0-Real-Pipeline-Test`: 1,651,458 bytes; expires 2026-12-09T02:48:24Z.
 
+Visual spot-check performed on the downloaded artifact after this run: BridgeShort frame 0 shows the bridge, crowd, and town rendered with the intended stylized 3D scene; frame 1000 shows a close-up bridge-chain/anchor shot. The caption-sync sample frame shows large white text with a black outline, but the test composition is a black background and is only a caption/audio synchronization diagnostic, not a story scene. These two story stills are only spot checks, not a full review of all 67.5 seconds. The Kokoro WAV has been generated and validated as a file, but its perceived energy/voice quality has not been listened to and approved in this review.
+
 ## Current status
 
 **PROCEDURAL ASSET-FALLBACK FIX PASSED THE REAL-PIPELINE RERUN; production visual QA still open.** The new Project 0 Test — Real Pipeline workflow completed successfully on 2026-12-08.
