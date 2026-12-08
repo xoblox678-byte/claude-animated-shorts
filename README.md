@@ -23,7 +23,7 @@ The reference is for broad creative direction only. Do not copy its scripts, exa
 | Path | What it is |
 |---|---|
 | `production/CREATIVE_BRIEF.md` | Shared creative direction, roles, and production contract |
-| `production/CLAUDE4_HANDOFF.md` | Focused current assignment and production status for Claude 4 |
+| `production/CLAUDE4_HANDOFF.md` | Focused Video 1 production assignment; usable by whichever Claude account is active |
 | `video.config.json` | Current runtime, resolution, caption, voice, and render settings |
 | `SKILL.md` | Original cartoon 3D short workflow and technical look guide |
 | `src/videos/bridge/` | Existing bridge short: world, characters, ink, lens blur, grade, story/camera |
