@@ -7,8 +7,8 @@ The bridge short is the existing visual/technical template; its 67-second runtim
 ## Team workflow
 
 - **ChatGPT writes and coordinates:** researches topics, checks facts, writes narration and scene briefs, and handles repository coding/debugging where possible.
-- **Claude 4 is the active video maker:** animation, editing, captions, sound integration, rendering, and QA.
-- **Claude 1 and Claude 2 are unavailable for new work for now** because their usage limits are unavailable; their previous work remains in the repository.
+- **Any available one of the user's seven Claude accounts is the active video maker:** animation, editing, captions, sound integration, rendering, and QA. The account currently doing the work is not fixed; continue from the repository handoff, not from a particular chat.
+- Previous work from any Claude account remains in the repository. Do not assume an account is unavailable or assigned based on an old conversation.
 
 Read `PROJECT-0-TEST-STATUS.md`, `production/CREATIVE_BRIEF.md`, and the applicable video handoff before continuing. They are the shared source of truth for roles, style, approved narration, handoff files, and production checks.
 
@@ -47,7 +47,7 @@ Kokoro's emotion range is limited; scripts and punctuation should create express
 ## Production principles
 
 1. ChatGPT supplies a fact-checked, production-ready script and scene brief.
-2. Claude 4 uses that approved package to produce the video.
+2. The currently available Claude account uses that approved package to produce the video.
 3. Render a short preview and inspect the actual frames and audio before full production.
 4. Run type checks, render validation, caption/audio synchronization, and frame QA.
 5. Report only what was actually rendered and checked.
