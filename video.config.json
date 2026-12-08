@@ -11,7 +11,7 @@
     "fps": 30,
     "testSeconds": 10,
     "minSeconds": 30,
-    "maxSeconds": 40
+    "maxSeconds": 60
   },
   "paths": {
     "scripts": "production/scripts",
