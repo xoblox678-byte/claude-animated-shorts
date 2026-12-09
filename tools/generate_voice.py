@@ -80,7 +80,7 @@ def main() -> int:
         config = json.loads(config_path.read_text(encoding="utf-8"))
         voice_config = config["voice"]
         if voice_config.get("engine") == "qwen3-tts-voice-design":
-            raise RuntimeError("The global narrator is Qwen3-TTS. Generate new narration with notebooks/Qwen3_TTS_All_Videos.ipynb; this script is legacy Kokoro only.")
+            raise ValueError("The global narrator is Qwen3-TTS. Generate new narration with notebooks/Qwen3_TTS_All_Videos.ipynb; this script is legacy Kokoro only.")
         voice = args.voice or voice_config["voiceName"]
         speed = args.speed if args.speed is not None else float(voice_config["speed"])
     except (OSError, KeyError, TypeError, ValueError) as exc:
