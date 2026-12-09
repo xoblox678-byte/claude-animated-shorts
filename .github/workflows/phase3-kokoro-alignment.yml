@@ -1,4 +1,4 @@
-name: Phase 3 - Kokoro word alignment
+name: LEGACY ONLY - Kokoro word alignment (do not use for new videos)
 on:
   workflow_dispatch:
 
