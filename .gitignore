@@ -26,3 +26,7 @@ rclone.conf
 out/
 .remotion/
 remotion-webpack-bundle-*
+
+# Private reusable Qwen voice prompt (never commit to this public repository)
+production/voice/private/
+*.pt

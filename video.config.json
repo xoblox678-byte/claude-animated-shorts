@@ -48,5 +48,17 @@
     "codec": "h264",
     "gl": "swangle",
     "concurrency": 2
+  },
+  "officialNarrator": {
+    "id": "qwen3_official_narrator",
+    "engine": "qwen3-tts",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "language": "English",
+    "mode": "voice_design_no_reference_audio",
+    "generator": "tools/generate_voice_design.py",
+    "notebook": "notebooks/Qwen3_VoiceDesign_Free_Colab.ipynb",
+    "status": "approved voice direction; pending first generation and alignment test",
+    "delivery": "Highly emotional, energetic, expressive, natural, fast and punchy storytelling with dramatic emphasis and varied pitch",
+    "continuousTake": true
   }
 }
