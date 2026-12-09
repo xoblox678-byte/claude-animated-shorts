@@ -1,41 +1,30 @@
-# Project 0 — Qwen3-TTS VoiceDesign
+# Voice generation — Qwen3-TTS for all new videos
 
-This is a **Project 0-only audition path** for the Qwen3-TTS VoiceDesign model.
+**Global default:** Qwen3-TTS VoiceDesign, model `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`.
 
-## Important boundaries
+Every new video should use the same approved designed voice: young adult male American storyteller; rich, slightly gritty; expressive, charismatic, emotionally dynamic; energetic excitement, suspense, comedic timing, strong emphasis; rapid but crystal-clear; natural phrasing and varied pitch. Avoid flat, sleepy, synthetic, or monotonous delivery.
 
-- This uses Qwen **VoiceDesign** from a text description. It does not clone the voice in `Vince.mp3` or any other real speaker.
-- The approved voice direction is a young adult male American storyteller: rich, slightly gritty, expressive, charismatic, emotionally dynamic, energetic, clear, with dramatic suspense and comedic timing.
-- The global `video.config.json` default remains Kokoro `am_adam`. Do not change it.
-- Do not add generated audio, reference recordings, model weights, private scripts, or Colab credentials to this public repository.
-- Do not use paid APIs, paid Colab, or paid runners.
-- This is an audition/test only. Do not replace production audio, update Project 0's production workflow, render the final video, merge, or push to main until the user listens to and approves the generated WAV.
+## Free narration workflow
 
-## Run the free Colab audition
+1. Open [Qwen3_TTS_All_Videos.ipynb](../../notebooks/Qwen3_TTS_All_Videos.ipynb) in Google Colab.
+2. Select a free GPU (T4 if offered) under Runtime settings. Do not pay or add a payment method.
+3. Set `VIDEO_ID` and paste that video's exact approved script into `SCRIPT`.
+4. Run all cells. The notebook submits the entire script in one generation call and downloads a WAV plus metadata JSON.
+5. Listen to the WAV. Generate Faster-Whisper word timings from that exact WAV only after checking it.
+6. Keep generated WAVs and metadata out of the public repository. Store them in the private/local production workspace.
 
-1. Open [Project0_Qwen_VoiceDesign_Audition.ipynb](../../notebooks/Project0_Qwen_VoiceDesign_Audition.ipynb) in GitHub.
-2. In Colab, choose **Runtime → Change runtime type → T4 GPU** only if a free GPU is offered. Do not upgrade or add a payment method.
-3. Run the cells in order.
-4. Paste the approved Project 0 script into the `SCRIPT` variable. Do not use the transcript from `Vince.mp3`; that file was a voice audition, not the Project 0 script.
-5. Download and listen to `project0_qwen_voicedesign.wav`.
-6. Check the duration and narration delivery. Generate word timings from this exact WAV only after the voice is approved.
+If Colab does not offer a compatible free GPU, stop and retry later. Do not switch to paid compute. The model is relatively large; this notebook has not yet been runtime-tested on the user's free Colab allocation.
 
-The notebook sends the complete script in one VoiceDesign generation call to preserve a continuous narration take. If the free Colab runtime has no compatible GPU or cannot load the model, stop; do not pay for compute.
+## Voice boundaries
 
-## Model and license
+- Qwen VoiceDesign creates a synthetic voice from a text description; it does not clone `Vince.mp3` or another speaker.
+- Use the approved voice description consistently for all new videos.
+- One continuous narration take per video; no sentence-by-sentence files.
+- Existing completed audio is preserved. Do not overwrite or regenerate it automatically.
+- Kokoro Adam is no longer the default for new narration. Old Kokoro workflow files remain for historical reference; do not run them for new videos.
+- Do not commit audio, reference recordings, model weights, private scripts, or Colab credentials.
 
-Model: `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`
+## Model references
 
-The Qwen3-TTS source repository identifies Apache-2.0 licensing. Review the exact model card and license before redistributing model files or building a production deployment:
 - https://github.com/QwenLM/Qwen3-TTS
 - https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
-
-## Current status
-
-- Project 0-only config: added on this branch.
-- Free Colab audition notebook: added on this branch.
-- Actual Colab run: not yet tested from this repository.
-- Generated WAV: not yet created or approved.
-- Production workflow/configuration: unchanged.
-- Global Kokoro Adam default: unchanged.
-- No audio files or model weights committed.
