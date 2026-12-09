@@ -1,0 +1,22 @@
+{
+  "scope": "project0-only",
+  "engine": "qwen3-tts-voice-design",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "language": "English",
+  "mode": "voice_design",
+  "referenceAudio": null,
+  "voiceDescription": "Young adult male American storyteller; rich, slightly gritty voice; extremely expressive, charismatic, and emotionally dynamic. Deliver explosive excitement, dramatic suspense, and comedic timing with strong emphasis. Speak rapidly but crystal-clear, with natural human phrasing and varied pitch and intensity. Never sound flat, sleepy, synthetic, or monotonous.",
+  "delivery": "One continuous narration take. Do not split the script into sentence-by-sentence audio files.",
+  "output": {
+    "format": "WAV",
+    "channels": 1,
+    "sampleRateHz": 24000,
+    "file": "project0_qwen_voicedesign.wav"
+  },
+  "runtime": "Google Colab free tier when a compatible GPU is available; no paid API",
+  "globalDefaultUnchanged": {
+    "engine": "kokoro",
+    "voiceName": "am_adam"
+  },
+  "status": "TEST_ONLY_NOT_YET_APPROVED_FOR_PRODUCTION"
+}
