@@ -1,0 +1,3 @@
+# Qwen3-TTS runtime for GPU-backed Colab sessions
+qwen-tts
+soundfile
