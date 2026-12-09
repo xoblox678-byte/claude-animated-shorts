@@ -1,39 +1,26 @@
-# Voice generation (Kokoro only)
+# Voice production — Qwen3-TTS (all new videos)
 
-The project uses local Kokoro TTS. There is no external voice API, paid plan, API key,
-voice cloning, or user-recorded narration in this workflow.
+**Global narrator:** the approved Qwen3-TTS VoiceDesign voice. Every new video uses this voice and one continuous narration take. Existing finished audio is preserved.
 
-- Engine: `kokoro`
-- Voice: `af_heart` (American English)
-- Speed: `1.0`
-- Output: mono WAV, 24,000 Hz, PCM-16
-- Script source: the text between `<!-- SCRIPT:START -->` and `<!-- SCRIPT:END -->`
+## Free-only production path
 
-## Generate narration
+1. Open the shared [Qwen3-TTS All Videos notebook](https://colab.research.google.com/github/xoblox678-byte/claude-animated-shorts/blob/project0/qwen-voicedesign/notebooks/Qwen3_TTS_All_Videos.ipynb).
+2. Use a free Colab GPU only if one is offered. Never upgrade, add a payment method, or use paid compute. If no free GPU is available, stop and retry later.
+3. Set `VIDEO_ID` and paste the exact final approved script into `SCRIPT`.
+4. Run the notebook from top to bottom. It generates one WAV, metadata JSON, then runs Faster-Whisper against that exact WAV.
+5. Download the WAV, metadata JSON, `words.json`, and `align_report.md`. Use `words.json` only when the notebook reports trusted alignment. If it creates `words.rejected.json`, stop and inspect the report; never use rejected timings.
+6. Listen to the WAV before animation production. Keep generated audio out of the public repository; upload only the required production files to the private/local project storage.
 
-From the repository root, install the system phonemizer and Python dependencies:
+## Outputs
 
-```bash
-sudo apt-get update
-sudo apt-get install -y espeak-ng
-python -m pip install -r tools/requirements-kokoro.txt
-python tools/generate_voice.py \
-  --script production/scripts/test10.md \
-  --out production/voice/test10/voice.wav
-```
+- `<VIDEO_ID>_qwen_narration.wav` — mono PCM-16 narration at the model's returned sample rate.
+- `<VIDEO_ID>_qwen_narration.json` — model, voice description, duration, and script hash.
+- `words.json` — validated script word timings in seconds.
+- `align_report.md` — matching statistics and words that need listening review.
 
-The first run downloads the open Kokoro model and voice data into the local Hugging Face
-cache. Keep that cache outside the repository. Generated WAVs and their JSON metadata
-stay in the ignored/local production output area; do not commit generated audio.
+## Important
 
-Use `--force` only when intentionally replacing a previous take. Use `--speed 1.0`
-unless a script has been reviewed and needs a different pace.
-
-## Validate the generator without downloading the model
-
-```bash
-python tools/generate_voice.py --self-test
-```
-
-Word timestamps are a separate next step: run `tools/align_words.py` on the generated WAV
-after generation. Do not use the hand-written `words.sample.json` as final timings.
+- The notebook is the supported Qwen generation and alignment route. Standard GitHub Actions runners do not provide a guaranteed GPU, so Qwen inference is not run in Actions.
+- `tools/generate_voice.py` is retained for legacy Kokoro compatibility and deliberately refuses to generate when the global config selects Qwen.
+- The old `phase2-kokoro-voice` and `phase3-kokoro-alignment` Actions are legacy Kokoro workflows. Do not run them for new videos.
+- Do not use old Kokoro Adam files, voice audition transcripts, or sample timings as narration for new videos.
