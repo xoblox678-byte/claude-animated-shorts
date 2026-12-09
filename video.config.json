@@ -31,9 +31,15 @@
     "strokeWidthPx": 10
   },
   "voice": {
-    "engine": "kokoro",
-    "voiceName": "am_adam",
-    "speed": 1.15,
+    "engine": "qwen3-tts-voice-design",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "mode": "voice_design",
+    "language": "English",
+    "voiceDescription": "Young adult male American storyteller; rich, slightly gritty voice; extremely expressive, charismatic, and emotionally dynamic. Deliver explosive excitement, dramatic suspense, and comedic timing with strong emphasis. Speak rapidly but crystal-clear, with natural human phrasing and varied pitch and intensity. Never sound flat, sleepy, synthetic, or monotonous.",
+    "generation": "Google Colab free GPU notebook; one continuous narration take",
+    "outputFormat": "WAV",
+    "sampleRateHz": 24000,
+    "channels": 1,
     "wordTimingTool": "faster-whisper",
     "wordTimingModel": "medium"
   },
