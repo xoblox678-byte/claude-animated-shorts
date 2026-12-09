@@ -1,22 +1,20 @@
 {
-  "scope": "project0-only",
+  "scope": "all-new-videos",
   "engine": "qwen3-tts-voice-design",
   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
   "language": "English",
   "mode": "voice_design",
   "referenceAudio": null,
   "voiceDescription": "Young adult male American storyteller; rich, slightly gritty voice; extremely expressive, charismatic, and emotionally dynamic. Deliver explosive excitement, dramatic suspense, and comedic timing with strong emphasis. Speak rapidly but crystal-clear, with natural human phrasing and varied pitch and intensity. Never sound flat, sleepy, synthetic, or monotonous.",
-  "delivery": "One continuous narration take. Do not split the script into sentence-by-sentence audio files.",
+  "delivery": "One continuous narration take per video. Submit the complete approved script in one generation call; do not split sentence-by-sentence.",
   "output": {
     "format": "WAV",
     "channels": 1,
     "sampleRateHz": 24000,
-    "file": "project0_qwen_voicedesign.wav"
+    "filePattern": "<video-id>_qwen_narration.wav"
   },
-  "runtime": "Google Colab free tier when a compatible GPU is available; no paid API",
-  "globalDefaultUnchanged": {
-    "engine": "kokoro",
-    "voiceName": "am_adam"
-  },
-  "status": "TEST_ONLY_NOT_YET_APPROVED_FOR_PRODUCTION"
+  "runtime": "Google Colab free tier when a compatible GPU is available; no paid API or paid runtime",
+  "scopeNotes": "Applies to all new videos, not only Project 0. Existing completed narration assets are preserved and are not regenerated automatically.",
+  "legacy": "Kokoro Adam remains only in historical/legacy workflow files; do not use Kokoro workflows for new narration.",
+  "status": "GLOBAL_DEFAULT_SELECTED_FREE_COLAB_EXECUTION_NOT_YET_RUNTIME_TESTED"
 }
