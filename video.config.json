@@ -52,12 +52,12 @@
   "officialNarrator": {
     "id": "qwen3_official_narrator",
     "engine": "qwen3-tts",
-    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
     "language": "English",
-    "mode": "saved_voice_design_prompt",
-    "promptPath": "production/voice/private/qwen3_official_voice.pt",
-    "generator": "tools/generate_voice_qwen.py",
-    "status": "approved; pending first project-pipeline generation and alignment test",
+    "mode": "voice_design_no_reference_audio",
+    "generator": "tools/generate_voice_design.py",
+    "notebook": "notebooks/Qwen3_VoiceDesign_Free_Colab.ipynb",
+    "status": "approved voice direction; pending first generation and alignment test",
     "delivery": "Highly emotional, energetic, expressive, natural, fast and punchy storytelling with dramatic emphasis and varied pitch",
     "continuousTake": true
   }
