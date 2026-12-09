@@ -1,81 +1,61 @@
-# Official narrator — Qwen3-TTS
+# Official narrator — Qwen3-TTS VoiceDesign
 
-**Status:** The user has approved the Qwen3-TTS VoiceDesign audition as the official narrator. This replaces Kokoro Adam as the narrator for new productions after the reusable voice prompt has been prepared and the pipeline has passed its first real generation test.
+**Status:** The approved narrator direction is now implemented as a direct VoiceDesign workflow. First Colab generation and alignment test are still pending.
 
-## Voice identity
+## Voice direction
 
-- ID: `qwen3_official_narrator`
-- Model family: Qwen3-TTS 12Hz
-- Reuse model: `Qwen/Qwen3-TTS-12Hz-1.7B-Base`
-- Language: English (American-English delivery target)
-- Delivery: highly emotional, energetic, expressive, natural, fast and punchy, with dramatic emphasis and varied pitch.
-- Narration format: one continuous take per video.
-- Cost target: PHP 0; use a free GPU session only. Do not use a paid API or paid cloud runtime.
+- ID: qwen3_official_narrator
+- Model: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+- Language: English, American-English delivery target
+- Voice: young adult male American storyteller; naturally rich, slightly gritty voice; extremely expressive, charismatic and emotionally dynamic; explosive excitement, dramatic suspense, sharp comedic timing, strong vocal emphasis; rapid but crystal-clear speech; natural conversational texture; never flat or monotonous.
+- Narration: one continuous take per video.
+- Budget: PHP 0. Free GPU only; no paid API or paid cloud runtime.
 
-## Important distinction
+## No cloning / no reference audio
 
-The approved audition was generated with Qwen3-TTS VoiceDesign. To keep the same designed speaker identity across future scripts, create a reusable voice prompt from that approved Qwen-generated audio using the official Qwen3-TTS Base demo. This is **not** cloning the ElevenLabs-generated Vince voice. Do not use Vince.mp3 as the reference.
+The user cannot use the Qwen Base voice-cloning workflow and does not want to clone the audition. This route calls generate_voice_design directly with a fixed natural-language description. It does not upload reference audio, create a speaker embedding, or require a .pt voice prompt. Do not use ElevenLabs-generated Vince.mp3 as reference audio.
 
-## One-time setup: save the official voice prompt
+VoiceDesign is prompted afresh for each generation. The fixed description aims to keep the delivery consistent, but exact speaker identity is not guaranteed to be perfectly identical between runs. Do not describe this as a persistent cloned voice. The approved audition remains the target sound.
 
-1. Keep the approved Qwen VoiceDesign audition WAV on the phone.
-2. Open the official Qwen3-TTS Hugging Face Space and select the **Base** model: https://huggingface.co/spaces/Qwen/Qwen3-TTS
-3. Open **Save / Load Voice**.
-4. Upload the approved Qwen-generated audition WAV as Reference Audio.
-5. Enter this exact transcript as Reference Text:
+## Android-friendly free Colab
 
-   `Imagine waking up tomorrow... and discovering that your entire country has disappeared. No warning. No explanation. Just GONE! And the craziest part? Someone knew this was coming... but did absolutely NOTHING to stop it.`
+Open notebooks/Qwen3_VoiceDesign_Free_Colab.ipynb in Google Colab.
 
-6. Leave **Use x-vector only** unchecked so the saved prompt retains reference speech codes and speaker embedding.
-7. Tap **Save Voice File** and download the resulting `.pt` file.
-8. Store it in private Google Drive or the user's private storage. Never commit it to this public GitHub repository, never upload it as a public artifact, and do not replace it with Vince.mp3.
+1. Sign in to Google Colab.
+2. Select Runtime → Change runtime type → T4 GPU if one is offered. Free GPU availability is not guaranteed.
+3. Run the install cell, then mount Google Drive.
+4. Paste the full spoken narration into the script cell as one continuous take.
+5. Run generation. The WAV is saved in Google Drive under AnimatedShorts/voice.
+6. Listen to it before production. If Colab has no GPU, stop and retry later; do not pay for an upgrade.
 
-## Generate narration
+The model and API follow the official Qwen3-TTS implementation: https://github.com/QwenLM/Qwen3-TTS
 
-The official generator is `tools/generate_voice_qwen.py`. It:
-- extracts only the script between the existing SCRIPT markers;
-- removes bracketed production-only directions but preserves expressive punctuation;
-- loads the private saved Qwen voice prompt;
-- uses Qwen3-TTS Base to generate the whole narration in one call;
-- writes mono PCM-16 WAV plus a JSON metadata sidecar;
-- refuses to overwrite existing output unless `--force` is explicitly supplied.
+## Project generator
 
-Example (GPU-backed Python 3.12 environment):
+tools/generate_voice_design.py extracts text between the existing SCRIPT:START and SCRIPT:END markers, removes bracketed production-only directions, preserves punctuation, generates one continuous take, and writes mono PCM-16 WAV plus a JSON sidecar.
 
-```bash
-python -m pip install -U qwen-tts soundfile
-python tools/generate_voice_qwen.py \
-  --script production/scripts/your_script.md \
-  --voice-prompt /content/drive/MyDrive/private/qwen3_official_voice.pt \
-  --out production/voice/your_video/voice.wav
-```
+Install and run in a CUDA GPU environment:
 
-A CUDA GPU is required by this implementation. Use a free Google Colab GPU session when available; do not run this model in the standard CPU-only GitHub Actions runner. A free GPU is not guaranteed to be available at every moment.
+    python -m pip install -U qwen-tts soundfile
+    python tools/generate_voice_design.py --script production/scripts/your_script.md --out production/voice/your_video/voice.wav
 
-## Word timings and captions
+Do not run this model on the standard CPU-only GitHub Actions runner.
+
+## Alignment and captions
 
 After generation, run the existing Faster-Whisper alignment and validator against the exact WAV and script:
 
-```bash
-python tools/align_words.py \
-  --audio production/voice/your_video/voice.wav \
-  --script production/scripts/your_script.md \
-  --out-dir production/voice/your_video/alignment \
-  --model medium --language en --threads 4
+    python tools/align_words.py --audio production/voice/your_video/voice.wav --script production/scripts/your_script.md --out-dir production/voice/your_video/alignment --model medium --language en --threads 4
 
-python tools/validate_words.py \
-  --words production/voice/your_video/alignment/words.json \
-  --script production/scripts/your_video.md \
-  --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/your_video/voice.wav)"
-```
+    python tools/validate_words.py --words production/voice/your_video/alignment/words.json --script production/scripts/your_script.md --audio-seconds "$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 production/voice/your_video/voice.wav)"
 
-Use the actual script path in both commands. Do not claim the alignment is acoustically perfect merely because validation passes; inspect any interpolated or low-confidence words.
+Validation is not proof of perfect acoustic alignment; inspect low-confidence or interpolated words.
 
-## Preservation and rollout
+## Preservation
 
-- Keep the existing Kokoro generator and Kokoro workflows available as legacy tooling until the Qwen path passes a real generation + alignment test.
-- Do not overwrite the existing Operation Mincemeat narration, its approved WAV, its metadata, or its `words.json`.
-- Do not rewrite existing scripts or shot plans as part of this voice-engine change.
-- Do not change the current Video 1/Project 0 narration in place. Use Qwen for the next new narration first; after it passes, update the production default for new videos.
-- Do not commit WAVs, MP3s, voice prompt `.pt` files, or other private voice assets to the public repository.
-- No paid ElevenLabs, paid Qwen API, or other paid service.
+- Keep Kokoro available as legacy tooling until Qwen VoiceDesign passes a real generation and alignment test.
+- Do not overwrite Operation Mincemeat narration, its approved WAV, metadata, or words.json.
+- Do not rewrite existing scripts or shot plans as part of this change.
+- Use Qwen for a new test narration first; switch the production default only after listening and alignment checks pass.
+- Never commit WAVs, MP3s, private voice samples, or model caches to the public repository.
+- No paid ElevenLabs, Qwen API, or cloud GPU.
