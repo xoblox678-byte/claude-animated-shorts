@@ -13,6 +13,7 @@ production/voice/**/voice.json
 public/bridge/kenney/
 
 # secrets, never to be committed
+public/private/
 .env
 .env.*
 *.key
