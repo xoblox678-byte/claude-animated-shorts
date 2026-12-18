@@ -1,0 +1,68 @@
+name: Project 0 Test Render (Manual)
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_name:
+        description: 'Output MP4 filename (safe name only)'
+        required: true
+        default: 'diagnostic-test.mp4'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Chrome Headless
+        run: |
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/google-chrome.gpg > /dev/null
+          echo "deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+
+      - name: Verify Chrome executable
+        run: |
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "CHROME_PATH=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          else
+            CHROME_PATH=$(which google-chrome-stable || which google-chrome || which chromium-browser || which chromium)
+            echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          fi
+
+      - name: Validate output filename
+        env:
+          OUTPUT_NAME: ${{ github.event.inputs.output_name }}
+        run: |
+          if ! printf '%s' "$OUTPUT_NAME" | grep -qE '^[a-zA-Z0-9._-]+\\.mp4$'; then
+            echo "::error::Invalid output filename"
+            exit 1
+          fi
+          printf 'OUTPUT_NAME=%s\n' "$OUTPUT_NAME" >> "$GITHUB_ENV"
+
+      - name: Render Remotion composition
+        run: |
+          npx remotion render src/index.ts ThreeCanvasSmoke "production/out/$OUTPUT_NAME" --browser-executable="$CHROME_PATH" --concurrency=1 --gl=swangle --log=error
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: project0-test-render
+          path: "production/out/${{ env.OUTPUT_NAME }}"
+          retention-days: 30
