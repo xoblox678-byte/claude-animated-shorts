@@ -50,7 +50,7 @@ jobs:
         env:
           OUTPUT_NAME: ${{ github.event.inputs.output_name }}
         run: |
-          if ! printf '%s' "$OUTPUT_NAME" | grep -qE '^[a-zA-Z0-9._-]+\\.mp4$'; then
+          if ! printf '%s' "$OUTPUT_NAME" | grep -qE '^[a-zA-Z0-9._-]+\.mp4$'; then
             echo "::error::Invalid output filename"
             exit 1
           fi
